@@ -77,6 +77,12 @@ const Qt = t => max(q=>(200-4*q)*q-40*q-t*q, 0, 50, 1).x;
 let bt = 0, bv = -1; for (let t = 0; t <= 160; t += 1) { const v = t*Qt(t); if (v > bv) { bv = v; bt = t; } }
 eq('9.14 t', bt, 80); eq('9.14 T', bv, 800, 0.05); eq('9.14 Q', Qt(80), 10); eq('9.14 P', 200-4*Qt(80), 160, 0.01);
 
+// Ajouts de la fiche
+const fg2 = x => x <= 2 ? 3.5-0.5*(x-1)-(x-1)**2 : 2+2.5*Math.sqrt(x-2); ext('fig2 min', min(fg2,1,4), 2, 2); ok('fig2 sans point stationnaire', [1.001,1.5,1.99,2.01,3,3.99].every(x => Math.abs(d(fg2,x)) > 0.4));
+for (const s of [1,-1]) eq('TAF x³', d(x=>x**3, s*1.1547), 4);
+const p2 = q => 13*q-(q**3/3-4*q*q+20*q+5); ext('deux solutions', max(p2,0,10), 7, 27.667); [[0,-5],[1,-8.333],[10,-8.333]].forEach(([q,v]) => eq('p2 '+q, p2(q), v)); eq("p2''(1)", d2(p2,1), 6, 1e-2);
+eq('9.12b racines', d(q=>8*q-C12(q),5-Math.sqrt(3)), 0); eq('x² bord', max(x=>x*x,0,1).x, 1);
+
 // QCM
 ext('qcm1', max(x=>7-(x-2)**2,-5,9), 2, 7);
 ext('qcm3', max(x=>x*x,-1,3), 3, 9);

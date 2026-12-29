@@ -5,7 +5,7 @@
 
 **b)** $f(-2) = -8 + 24 + 4 = 20$ et $f(2) = 8 - 24 + 4 = -12$. **$f(-2) = 20$ et $f(2) = -12$.**
 
-**c)** Quand $x$ devient très grand, $x^3$ l'emporte et $f(x)$ dépasse toute valeur. Par exemple $f(10) = 884 > 20$. **Il n'y a pas de maximum global** ; $20$ n'est qu'un maximum local.
+**c)** Quand $x$ devient très grand, $x^3$ l'emporte et $f(x)$ dépasse toute valeur. Un maximum global serait en un point stationnaire ($\mathbb{R}$ n'a pas de bord), donc vaudrait au plus $20$. Or $f(10) = 884 > 20$. **Il n'y a pas de maximum global** ; $20$ n'est qu'un maximum local.
 
 ### 9.2
 @reponses: point = 3 ; valeur = 11
@@ -145,7 +145,7 @@ $\pi(0) = -10$ et $\pi(8) = -\frac{512}{3} + 320 - 128 - 10 = \frac{34}{3} \appr
 
 **$Q = 8$, profit $34/3$.**
 
-**b)** $\pi(Q) = -\frac{Q^3}{3} + 5Q^2 - 22Q - 10$ et $\pi'(Q) = -(Q^2 - 10Q + 22)$, nulle en $Q = 5 \pm \sqrt{3}$. Le maximum local est en $Q = 5 + \sqrt{3} \approx 6{,}73$, avec $\pi \approx -33{,}20$.
+**b)** $\pi(Q) = -\frac{Q^3}{3} + 5Q^2 - 22Q - 10$ et $\pi'(Q) = -(Q^2 - 10Q + 22)$, nulle en $Q = \frac{10 \pm \sqrt{100-88}}{2} = 5 \pm \sqrt{3}$. Le maximum local est en $Q = 5 + \sqrt{3} \approx 6{,}73$, avec $\pi \approx -33{,}20$.
 
 C'est moins bien que $\pi(0) = -10$. **La firme ne produit rien ($Q = 0$) et perd seulement son coût fixe : profit $-10$.** Ici $P = C'$ en $6{,}73$ ne donne pas le maximum global.
 

@@ -119,7 +119,7 @@ La demande est $p(q) = e^{-q}$ (prix $p$, quantité $q \ge 0$). La recette est $
 
 **c)** Écris l'équation de la tangente au point d'inflexion.
 
-**d)** En quelle quantité la recette est-elle maximale ? La fonction est-elle concave à cet endroit ?
+**d)** Trouve la quantité $q^*$ où $R'(q^*) = 0$. Avec la tangente en $q^*$ et la réponse b), montre que $R(q) \le R(q^*)$ sur $[0, 2]$. Conclus ensuite pour tout $q \ge 0$.
 
 @indice: Utilise la règle du produit ; l'exponentielle est toujours positive, donc le signe vient de l'autre facteur.
 

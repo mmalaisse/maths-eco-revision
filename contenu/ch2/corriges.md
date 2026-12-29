@@ -51,7 +51,7 @@ $$\frac{20}{24} - \frac{9}{24} + \frac{6}{24} = \frac{17}{24}$$
 
 **c)** L'indice 5 est impair, la base peut être négative. $(-2)^5 = -32$. **Résultat : $-2$.**
 
-**d)** On sort les carrés parfaits : $\sqrt{50} = 5\sqrt2$, $\sqrt{18} = 3\sqrt2$, $\sqrt8 = 2\sqrt2$. Puis $5 + 3 - 2 = 6$. **Résultat : $6\sqrt{2}$.**
+**d)** On sort les carrés parfaits : $\sqrt{50} = \sqrt{25 \cdot 2} = 5\sqrt2$, $\sqrt{18} = \sqrt{9 \cdot 2} = 3\sqrt2$, $\sqrt8 = \sqrt{4 \cdot 2} = 2\sqrt2$. Puis $5 + 3 - 2 = 6$. **Résultat : $6\sqrt{2}$.**
 
 **e)** On multiplie par le conjugué $\sqrt7 + 1$ :
 $$\frac{6(\sqrt7+1)}{(\sqrt7-1)(\sqrt7+1)} = \frac{6(\sqrt7+1)}{7-1}$$
@@ -115,7 +115,14 @@ On garde les $+$ et les $0$. **Résultat : $S = \,]-\infty, -1] \cup [3, 4[$.**
 
 **b)** On ramène tout à gauche, sur un seul dénominateur :
 $$\frac{x+3}{x-2} - 2 = \frac{x + 3 - 2(x-2)}{x-2} = \frac{7 - x}{x - 2} \leq 0$$
-$7-x$ est positif avant 7, négatif après. $x - 2$ est négatif avant 2, positif après. Le quotient est donc négatif pour $x < 2$, positif pour $2 < x < 7$, négatif pour $x > 7$, nul en 7, non défini en 2. **Résultat : $S = \,]-\infty, 2[ \,\cup\, [7, +\infty[$.**
+
+| $x$ | $x<2$ | $2$ | $2<x<7$ | $7$ | $x>7$ |
+|---|---|---|---|---|---|
+| $7-x$ | $+$ | $+$ | $+$ | $0$ | $-$ |
+| $x-2$ | $-$ | $0$ | $+$ | $+$ | $+$ |
+| quotient | $-$ | $\|$ | $+$ | $0$ | $-$ |
+
+On garde les $-$ et le $0$ ; 2 est interdit. **Résultat : $S = \,]-\infty, 2[ \,\cup\, [7, +\infty[$.**
 
 ### 2.11
 @reponses: b) = -4320 ; c) approximation = 1.126

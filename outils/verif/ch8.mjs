@@ -72,6 +72,12 @@ const f6 = x => x ** 3 - 6 * x * x + 9 * x + 1;
 eq('inflexion fiche', zero(x => d2(f6, x), 0, 4), 2); eq('f(2)', f6(2), 3); eq("f'(2)", d1(f6, 2), -3);
 check('fiche concave/convexe', concave(f6, -1, 2) && convexe(f6, 2, 5));
 
+const cl = x => exp(-x * x), ic = zero(x => d2(cl, x), 0.2, 2);
+eq('cloche inflexion', ic, 0.707, 1e-3); eq('cloche hauteur', cl(ic), 0.607, 1e-3);
+check('cloche courbure', concave(cl, -0.7, 0.7) && convexe(cl, 0.71, 4) && convexe(cl, -4, -0.71));
+for (const x of [0.5, 1, 2]) eq("cloche h''", d2(cl, x), (4 * x * x - 2) * cl(x));
+for (const x of [0.5, 3]) eq("(f^-1)'' pour e^x", d2(ln, exp(x)), -exp(x) / exp(x) ** 3);
+
 // ---------- exercices ----------
 const src = fs.readFileSync(new URL('../../contenu/ch8/corriges.md', import.meta.url), 'utf8').replace(/\r/g, '');
 const rep = {};
@@ -113,6 +119,8 @@ const Rv = x => x * exp(-x), ri = zero(x => d2(Rv, x), 0.5, 5), rm = argmin(x =>
 R('8.11', [ri, rm]);
 for (const x of [0.5, 1.5, 3]) { eq("8.11 R'", d1(Rv, x), (1 - x) * exp(-x)); eq("8.11 R''", d2(Rv, x), (x - 2) * exp(-x)); }
 eq('8.11 R(2)', Rv(2), 0.271, 2e-3); eq('8.11 R(1)', Rv(1), 0.368, 2e-3); eq('8.11 tangente', Rv(2) + d1(Rv, 2) * (3 - 2), E ** -2 * (4 - 3));
+check('8.11 max global', grille(0, 30, 3001).every(x => Rv(x) <= Rv(1) + 1e-12)); check('8.11 courbure', concave(Rv, 0, 2) && convexe(Rv, 2, 8));
+for (const [a, x] of [[-2, 3], [5, 1]]) eq('8.4 s(a,x)', (f4(x) - f4(a)) / (x - a), x + a - 4);
 const fk = k => x => x ** 4 + k * x * x;
 check('8.12a k>=0', [0, 1, 5].every(k => convexe(fk(k), -3, 3)) && [-0.5, -2].every(k => !convexe(fk(k), -3, 3)));
 const f12 = fk(-6), c12 = zero(x => d2(f12, x), 0.2, 3);

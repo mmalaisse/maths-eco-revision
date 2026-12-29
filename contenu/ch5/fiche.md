@@ -91,7 +91,7 @@ Si $0<c<1$, les hauteurs diminuent : c'est une **compression**. Dans tes notes (
 Avec un signe moins devant, $y=-\sqrt{x}$ (slide 3, à droite), chaque hauteur change de signe : la courbe se retourne par rapport à l'axe des $x$. Tes notes donnent $y=-|x|$ (slide 9) : le V devient un V à l'envers.
 
 :::erratum « Étiré verticalement si c > 0 »
-La slide 5 écrit que $y=cf(x)$ est étiré verticalement si $c>0$. C'est faux pour $0<c<1$ : avec $c=\frac12$, les hauteurs sont divisées par 2, la courbe est comprimée. Juste : étirement si $c>1$, compression si $0<c<1$, rien si $c=1$. Si $c<0$, il y a en plus une réflexion par rapport à l'axe des $x$. Tes notes de la slide 8 (« étirement » et « compression ») sont correctes.
+La slide 5 écrit que $y=cf(x)$ est étiré verticalement si $c>0$. Ce n'est vrai que pour $c>1$. Si $0<c<1$, avec $c=\frac12$, les hauteurs sont divisées par 2, la courbe est comprimée. Juste : étirement si $c>1$, compression si $0<c<1$, rien si $c=1$. Si $c<0$, il y a en plus une réflexion par rapport à l'axe des $x$. Tes notes de la slide 8 (« étirement » et « compression ») sont correctes.
 :::
 
 ### Changer le signe de x : réflexion par rapport à l'axe des y
@@ -110,8 +110,8 @@ La slide 4 montre $y=\sqrt{-x}$. La hauteur en $-4$ est celle que $\sqrt{x}$ ava
 }
 ```
 
-:::erratum La réflexion de |x| (notes, slide 10)
-Le dessin donne $y=|-x|$ comme la seule branche de gauche. Or $|-x|=|x|$ pour tout $x$ : le graphique de $y=|-x|$ est le V **entier**. Le V est son propre miroir par rapport à l'axe $Oy$. La branche de gauche seule est le miroir de la demi-droite $y=x$, $x\ge 0$.
+:::piege Le miroir de |x| est |x| (notes, slide 10)
+Dans tes notes, l'étiquette $y=|-x|$ est posée sur la branche de gauche, en mauve. Le graphique de $|-x|$ n'est pas seulement cette branche : comme $|-x|=|x|$ pour tout $x$, c'est le V **entier**. Le miroir échange les deux branches et le V retombe sur lui-même.
 :::
 
 ### Le tableau à connaître (slide 5)
@@ -137,7 +137,11 @@ Le dessin donne $y=|-x|$ comme la seule branche de gauche. Or $|-x|=|x|$ pour to
 4. Termine par la constante ajoutée (déplacement vertical).
 :::
 
-L'ordre compte. Si tu montes $x^2$ de 2 puis que tu retournes, tu obtiens $-(x^2+2)=-x^2-2$. Si tu retournes puis montes, tu obtiens $2-x^2$.
+L'ordre compte. Si tu montes $x^2$ de 2 puis que tu retournes, tu obtiens $-(x^2+2)=-x^2-2$. Si tu retournes puis montes, tu obtiens $2-x^2$. En revanche, un déplacement horizontal et une transformation verticale peuvent s'échanger : la slide retourne d'abord ($-x^2$), puis va à gauche, et arrive à la même courbe que ci-dessous.
+
+:::piege Quand x a un signe moins : √(3 − x)
+Écris d'abord $3-x=-(x-3)$. On obtient $\sqrt{3-x}$ par un miroir par rapport à l'axe des $y$ ($\sqrt{-x}$), puis 3 unités vers la **droite**. Contrôle : il faut $3-x\ge 0$, donc $x\le 3$. La courbe part bien de $(3, 0)$ et va vers la gauche.
+:::
 
 :::exemple Construire y = 2 − (x+2)²
 1. Base : $y=x^2$, parabole de sommet $(0, 0)$.
@@ -211,24 +215,21 @@ Les montants sont en milliers d'euros. $f(y)=\frac{y^2}{200}$, $d=4$, $c=1$.
 
 ```graph
 {
-  "x": [10, 45], "y": [-1, 11], "xlabel": "revenu y", "ylabel": "impôt T",
+  "x": [15, 45], "y": [0, 11], "xlabel": "revenu y", "ylabel": "impôt T",
   "courbes": [
     {"f": "x^2/200", "label": "f(y)", "couleur": "violet"},
     {"f": "(x-4)^2/200", "label": "T₁ = f(y−d)", "couleur": "bleu"},
     {"f": "x^2/200-1", "label": "T₂ = f(y)−c", "couleur": "vert"}
   ],
   "points": [{"x": 27, "y": 2.645, "label": "y* = 27"}],
-  "segments": [{"de": [27, -1], "a": [27, 2.645], "pointille": true, "couleur": "gris"}],
+  "segments": [{"de": [27, 0], "a": [27, 2.645], "pointille": true, "couleur": "gris"}],
   "legende": "À gauche de y*, la courbe la plus basse est T₂ ; à droite, c'est T₁."
 }
 ```
 
-:::erratum « Si y* ≥ y, T₂ < T₁ » (notes, slide 12)
-L'inégalité large est de trop : en $y=y^*$, on a $T_1=T_2$. Il faut écrire : si $y<y^*$, alors $T_2<T_1$.
-:::
 
 :::eco Qui gagne avec quelle politique
-Avec un impôt progressif, la déduction avantage les hauts revenus et le remboursement forfaitaire les bas revenus. Avec un impôt proportionnel $f(y)=ty$ (taux $t$ constant), la déduction fait gagner $td$ à tous ceux dont le revenu dépasse $d$ : il n'y a plus de croisement.
+Avec un impôt progressif, la déduction avantage les hauts revenus et le remboursement forfaitaire les bas revenus. Avec un impôt proportionnel $f(y)=ty$ (taux $t$ constant), la déduction fait gagner $td$ à tous ceux dont le revenu dépasse $d$. Pour eux, les deux droites sont parallèles : tous préfèrent la déduction si $td>c$, le remboursement si $td<c$.
 :::
 
 ## 5.2 De nouvelles fonctions à partir d'anciennes
@@ -252,7 +253,9 @@ Prix $P=10$, donc $R(Q)=10Q$. Coût : $C(Q)=0{,}5Q^2+2Q+14$.
 
 $\pi(Q)=10Q-(0{,}5Q^2+2Q+14)=-0{,}5Q^2+8Q-14=-0{,}5(Q-2)(Q-14)$.
 
-Le profit est nul en $Q=2$ et $Q=14$, positif entre les deux. Le maximum est au milieu, $Q^*=8$, et vaut $\pi(8)=18$. C'est là que l'écart vertical entre $R$ et $C$ est le plus grand.
+Les zéros viennent de $Q^2-16Q+28=0$ (on a multiplié par $-2$) : discriminant $256-112=144$, donc $Q=\frac{16\pm 12}{2}$, soit 2 ou 14. La parabole est tournée vers le bas : le profit est positif entre les deux.
+
+Une parabole est symétrique, donc son sommet est à mi-chemin des zéros : $Q^*=\frac{2+14}{2}=8$ et $\pi(8)=-32+64-14=18$. C'est là que l'écart vertical entre $R$ et $C$ est le plus grand.
 :::
 
 ```graph
@@ -395,6 +398,11 @@ Sur la figure de gauche (slide 20), $f$ monte toujours : elle est injective. Une
 }
 ```
 
+:::methode Prouver qu'une fonction est injective, ou non
+- **Non injective** : un contre-exemple suffit, deux $x$ différents qui ont la même image.
+- **Injective** : suppose $f(x_1)=f(x_2)$ et montre que $x_1=x_2$. Pour $f(x)=4x-3$ : $4x_1-3=4x_2-3$ donne $x_1=x_2$. Ou montre que $f$ est strictement croissante (ou décroissante) sur tout son domaine.
+:::
+
 Restreindre le domaine peut régler le problème : $x^2$ sur $[0, \infty[$ est injective, et sa réciproque est $\sqrt{x}$.
 
 :::erratum « Deux y pour un x = pas injective » (note tapée)
@@ -438,6 +446,14 @@ Ici, $-1$ n'est pas un exposant. Pour $f(x)=4x-3$, on a $f^{-1}(x)=\frac{x+3}{4}
 $y=4x-3$, donc $y+3=4x$ et $x=\frac{y+3}{4}$. Ainsi $g(x)=\frac{x+3}{4}$.
 
 Vérification : $g(f(x))=\frac{(4x-3)+3}{4}=x$ et $f(g(x))=4\cdot\frac{x+3}{4}-3=x$. On défait dans l'ordre inverse : $f$ multiplie par 4 puis retire 3 ; $g$ ajoute 3 puis divise par 4.
+:::
+
+:::exemple Quand le domaine compte : f(x) = √(x−2) + 1
+1. Domaine : $x\ge 2$. Image : $[1, \infty[$, car la racine prend toutes les valeurs de $[0, \infty[$. $f$ est strictement croissante, donc injective.
+2. $\sqrt{x-2}=y-1$, puis $x-2=(y-1)^2$, donc $x=(y-1)^2+2$.
+3. $f^{-1}(x)=(x-1)^2+2$, **pour $x\ge 1$ seulement**.
+
+Contrôle : $f(6)=3$ et $f^{-1}(3)=6$. Hors du domaine, la formule ment : en $x=0$ elle donne 3, alors que $f(3)=2$.
 :::
 
 ### La symétrie par rapport à y = x (slide 23)
@@ -594,7 +610,7 @@ C'est **une seule** fonction : pour chaque $x$, une seule ligne s'applique. Exem
 }
 ```
 
-Un point **plein** appartient au graphique, un point **creux** non. En $x=1$, la condition $x\le 1$ donne la valeur 1. En $x=0$, les deux premiers morceaux se rejoignent : pas de saut. Cette fonction n'est pas injective : $f(-1)=1=f(1)$.
+Un point **plein** appartient au graphique, un point **creux** non. La slide dessine une pointe de flèche en $(1\,;\,1{,}5)$ au lieu du point creux : même sens. En $x=1$, la condition $x\le 1$ donne la valeur 1. En $x=0$, les deux premiers morceaux se rejoignent : pas de saut. Cette fonction n'est pas injective : $f(-1)=1=f(1)$.
 
 :::eco Les barèmes
 L'impôt par tranches, un tarif d'électricité ou des frais de port sont des fonctions par morceaux. Exemple : livraison à 5 euros sous 50 euros d'achat, gratuite à partir de 50.

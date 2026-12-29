@@ -44,7 +44,7 @@ Un irrationnel a une écriture infinie **et non périodique** : $\sqrt{2} = 1{,}
 
 ### La droite réelle
 
-À chaque réel correspond un point de la droite graduée, et inversement. La droite n'a aucun « trou ».
+À chaque réel correspond un point de la droite graduée, et inversement. Avec les réels, la droite n'a aucun « trou ». Avec les seuls rationnels, il manquerait par exemple le point $\sqrt{2}$.
 
 La slide dit aussi que les rationnels et les irrationnels sont **denses** : entre deux nombres différents, aussi proches soient-ils, il y a toujours un rationnel et un irrationnel. Entre $0{,}1$ et $0{,}2$, il y a le rationnel $0{,}15$ et l'irrationnel $\sqrt{2}/10 = 0{,}1414\ldots$. En recommençant, tu en trouves une infinité.
 
@@ -76,7 +76,7 @@ En formule : on veut que $a^r a^s = a^{r+s}$ reste vraie.
 - Avec $s = 0$ : $a^r \cdot a^0 = a^{r+0} = a^r$. Le nombre $a^0$ ne change rien quand on multiplie par lui, donc $a^0 = 1$.
 - Avec $r = n$ et $s = -n$ : $a^n \cdot a^{-n} = a^0 = 1$. Donc $a^{-n}$ est l'inverse de $a^n$ : $a^{-n} = 1/a^n$.
 
-On exige $a \neq 0$ parce qu'on divise par $a^n$.
+On exige $a \neq 0$ parce qu'on divise par $a^n$. Et pour $0^0$, le premier raisonnement donne $0 \cdot 0^0 = 0$ : toute valeur conviendrait, donc rien n'impose 1.
 
 ### Les cinq règles
 
@@ -217,11 +217,7 @@ $a^2 - b^2$ se factorise. $a^2 + b^2$ ne se factorise pas avec des réels. En pa
 
 ### Vocabulaire
 
-Dans $\dfrac{a}{b}$, $a$ est le **numérateur** (en haut) et $b$ le **dénominateur** (en bas), avec $b \neq 0$. Une fraction **propre** est plus petite que 1 en valeur absolue, c'est-à-dire sans tenir compte du signe ($3/5$). Une fraction **impropre** vaut au moins 1 en valeur absolue ($7/5$), et peut s'écrire avec une partie entière : $7/5 = 1 + 2/5$.
-
-:::erratum Fractions propres et impropres : vrai pour des nombres positifs seulement
-La slide compare le numérateur au dénominateur. Pour des entiers positifs, c'est correct (avec $a = b$ classé parmi les impropres, cas que la slide oublie). Avec des négatifs, la comparaison trompe : dans $-7/2$, le numérateur est inférieur au dénominateur, pourtant cette fraction vaut $-3{,}5$. Il faut comparer les valeurs absolues : propre si $\lvert a\rvert < \lvert b\rvert$.
-:::
+Dans $\dfrac{a}{b}$, $a$ est le **numérateur** (en haut) et $b$ le **dénominateur** (en bas), avec $b \neq 0$. Pour des entiers positifs, une fraction **propre** a un numérateur plus petit que le dénominateur : elle est inférieure à 1 ($3/5$). Une fraction **impropre** a un numérateur plus grand : elle dépasse 1 ($7/5$), et peut s'écrire avec une partie entière : $7/5 = 1 + 2/5$. Avec un signe moins, on compare sans tenir compte du signe : $-7/2$ est impropre.
 
 La slide s'arrête au vocabulaire. Voici toutes les opérations, qu'il faut maîtriser.
 
@@ -278,7 +274,7 @@ La question de la slide : que vaut $a^x$ quand $x$ est une fraction ? La répons
 
 ### La racine carrée
 
-Si $(a^r)^s = a^{rs}$ reste vraie, alors $a^{1/2} \cdot a^{1/2} = a^{1/2+1/2} = a$. Le nombre $a^{1/2}$ est donc un nombre dont le carré vaut $a$.
+Si $a^r a^s = a^{r+s}$ reste vraie, alors $a^{1/2} \cdot a^{1/2} = a^{1/2+1/2} = a^1 = a$. Le nombre $a^{1/2}$ est donc un nombre dont le carré vaut $a$.
 
 :::def Racine carrée
 Pour $a \geq 0$, $\sqrt{a} = a^{1/2}$ est **le** nombre positif ou nul dont le carré vaut $a$.
@@ -296,7 +292,7 @@ $$\sqrt{ab} = \sqrt{a}\sqrt{b} \qquad \sqrt{\frac{a}{b}} = \frac{\sqrt{a}}{\sqrt
 En revanche, si $a > 0$ et $b > 0$ : $\sqrt{a+b} \neq \sqrt{a} + \sqrt{b}$.
 :::
 
-Contre-exemple à retenir : $\sqrt{9+16} = \sqrt{25} = 5$, alors que $\sqrt{9} + \sqrt{16} = 7$.
+Pourquoi le produit marche : le carré de $\sqrt{a}\sqrt{b}$ vaut $ab$. Pourquoi la somme échoue : le carré de $\sqrt{a}+\sqrt{b}$ vaut $a + b + 2\sqrt{a}\sqrt{b}$, avec un double produit en trop. Contre-exemple à retenir : $\sqrt{9+16} = \sqrt{25} = 5$, alors que $\sqrt{9} + \sqrt{16} = 7$.
 
 :::methode Simplifier une racine et rendre un dénominateur rationnel
 1. Sors les carrés parfaits : $\sqrt{72} = \sqrt{36 \cdot 2} = 6\sqrt{2}$.
@@ -361,7 +357,7 @@ Les propriétés de la slide découlent de cette définition et de deux faits : 
 - Si $a > b$ et $b > 0$, alors $a$ est positif aussi, donc $a+b > 0$ et $ab > 0$.
 - Si $a \geq b$, alors $a + c \geq b + c$, car la différence $a-b$ ne change pas.
 - Si $a > b$ et $b > c$, alors $a > c$, car $a - c = (a-b) + (b-c)$.
-- Si $a > b$ et $c > d$, alors $a + c > b + d$ : la plus grande somme réunit les deux plus grands.
+- Si $a > b$ et $c > d$, alors $a + c > b + d$, car $(a+c) - (b+d) = (a-b) + (c-d)$, somme de deux positifs. Attention, on ne peut pas soustraire deux inégalités : $5 > 4$ et $3 > 1$, mais $5 - 3 < 4 - 1$.
 
 ### Pourquoi le sens change quand on multiplie par un négatif
 
@@ -384,7 +380,7 @@ Contrôle : $x = 0$ donne $7 > 1$, vrai. $x = 3$ donne $-2 > 1$, faux.
 :::
 
 :::piege Multiplier par une expression de signe inconnu
-Pour résoudre $\dfrac{1}{x} < 1$, ne multiplie pas par $x$ : tu ignores son signe. Écris $\dfrac{1}{x} - 1 < 0$, soit $\dfrac{1-x}{x} < 0$, puis fais un tableau de signes. Réponse : $x < 0$ ou $x > 1$.
+Pour résoudre $\dfrac{1}{x} < 1$, ne multiplie pas par $x$ : tu ignores son signe. Écris $\dfrac{1}{x} - 1 < 0$, soit $\dfrac{1-x}{x} < 0$, puis étudie le signe. Si $x < 0$ : haut positif, bas négatif, quotient négatif. Si $0 < x < 1$ : tout est positif. Si $x > 1$ : haut négatif, bas positif, quotient négatif. Réponse : $x < 0$ ou $x > 1$. En multipliant par $x$, tu aurais perdu les solutions négatives.
 :::
 
 ### La question de la slide : (x − 1)(3 − x) > 0
@@ -470,7 +466,7 @@ Le signe $\iff$ veut dire « équivaut à ». La logique : on cherche les points
 :::exemple Trois cas
 - $\lvert x-2\rvert = 3$ : $x = -1$ ou $x = 5$.
 - $\lvert x-2\rvert < 3$ : $x \in \,]-1, 5[$.
-- $\lvert 2x+1\rvert \geq 7$ : $2x+1 \geq 7$ ou $2x+1 \leq -7$, donc $x \geq 3$ ou $x \leq -4$. Solutions : $]-\infty, -4] \cup [3, +\infty[$.
+- $\lvert 2x+1\rvert \geq 7$ : soit $2x+1 \geq 7$, donc $2x \geq 6$ et $x \geq 3$. Soit $2x+1 \leq -7$, donc $2x \leq -8$ et $x \leq -4$. Solutions : $]-\infty, -4] \cup [3, +\infty[$.
 :::
 
 ```graph
@@ -492,7 +488,7 @@ $\lvert x-4\rvert = -2$ n'a aucune solution, et $\lvert x-4\rvert < -2$ non plus
 ## 2.8 Les tableaux de signes
 {{slides 12}}
 
-Un tableau de signes résout une inéquation du type « produit ou quotient comparé à zéro ».
+Un tableau de signes résout une inéquation du type « produit ou quotient comparé à zéro ». Il marche parce que le signe d'un produit ne dépend que des signes de ses facteurs, et qu'un facteur comme $x-4$ ne change de signe que là où il s'annule. Entre deux zéros, tous les signes sont donc fixes.
 
 :::methode Construire un tableau de signes
 1. Mettre **zéro** d'un côté.
@@ -576,7 +572,7 @@ $$\sum_{i=1}^{n} (a_i + b_i) = \sum_{i=1}^{n} a_i + \sum_{i=1}^{n} b_i \qquad \s
 $c$ est une constante : elle ne dépend pas de l'indice $i$.
 :::
 
-Ce sont des propriétés de l'addition écrites avec $\sum$. La première : on change l'ordre des termes. La deuxième : on met $c$ en évidence. La troisième : on additionne $n$ fois le même nombre ($\sum_{i=1}^{5} 3 = 15$, pas $3$).
+Ce sont des propriétés de l'addition écrites avec $\sum$. La première : on change l'ordre des termes. La deuxième : on met $c$ en évidence. La troisième : on additionne $n$ fois le même nombre ($\sum_{i=1}^{5} 3 = 15$, pas $3$). La slide la tire de la deuxième en prenant $a_i = 1$ : $\sum_{i=1}^{n} c \cdot 1 = c\sum_{i=1}^{n} 1 = c \cdot n$.
 
 :::piege Ce qui ne marche pas
 En général $\sum a_i b_i \neq \left(\sum a_i\right)\left(\sum b_i\right)$ et $\sum a_i^2 \neq \left(\sum a_i\right)^2$. Avec $1$ et $2$ : $1^2 + 2^2 = 5$, mais $(1+2)^2 = 9$.
@@ -607,7 +603,7 @@ La moyenne des carrés moins le carré de la moyenne.
 
 Preuve. On développe le carré avec l'identité remarquable, puis on sépare la somme :
 $$\frac{1}{T}\sum_{i=1}^{T}(x_i^2 - 2\mu_x x_i + \mu_x^2) = \frac{1}{T}\sum_{i=1}^{T} x_i^2 - 2\mu_x \cdot \frac{1}{T}\sum_{i=1}^{T} x_i + \frac{1}{T} \cdot T\mu_x^2$$
-Or $\dfrac{1}{T}\sum x_i = \mu_x$. Il reste
+Le facteur $2\mu_x$ est une constante, donc il sort de la somme ; et on additionne $T$ fois la constante $\mu_x^2$. Or $\dfrac{1}{T}\sum x_i = \mu_x$. Il reste
 $$\frac{1}{T}\sum_{i=1}^{T} x_i^2 - 2\mu_x^2 + \mu_x^2 = \frac{1}{T}\sum_{i=1}^{T} x_i^2 - \mu_x^2$$
 
 :::erratum Formule de la variance : la somme doit aller jusqu'à T
@@ -652,12 +648,12 @@ $\binom{m}{k}$ se lit « $k$ parmi $m$ ». On a $\binom{m}{0} = \binom{m}{m} = 1
 Exemple : $\dbinom{4}{2} = \dfrac{4!}{2!\,2!} = \dfrac{24}{4} = 6$.
 
 :::intuition D'où viennent ces coefficients
-$(a+b)^4 = (a+b)(a+b)(a+b)(a+b)$. Pour développer, tu choisis $a$ ou $b$ dans chaque parenthèse. Le terme $a^2b^2$ apparaît chaque fois que tu choisis $b$ dans exactement 2 parenthèses sur 4. Il y a $\binom{4}{2} = 6$ manières de le faire.
+$(a+b)^4 = (a+b)(a+b)(a+b)(a+b)$. Pour développer, tu choisis $a$ ou $b$ dans chaque parenthèse. Le terme $a^2b^2$ apparaît chaque fois que tu choisis $b$ dans exactement 2 parenthèses sur 4. Il y a $4 \times 3 = 12$ façons de choisir une parenthèse puis une autre, mais chaque paire est comptée deux fois (1 puis 3, ou 3 puis 1). Il reste $12/2 = 6 = \binom{4}{2}$.
 :::
 
 ### Le triangle de Pascal
 
-Chaque nombre est la somme des deux nombres situés au-dessus de lui. La ligne $m$ donne les coefficients de $(a+b)^m$.
+Chaque ligne commence et finit par 1. Entre les deux, chaque nombre est la somme de deux voisins de la ligne précédente : dans la ligne 5, $1+4 = 5$ et $4+6 = 10$. La ligne $m$ donne les coefficients de $(a+b)^m$.
 
 | $m$ | coefficients |
 |---|---|
@@ -702,7 +698,7 @@ $$\sum_{i=1}^{m}\sum_{j=1}^{n} a_{ij} = \sum_{j=1}^{n}\sum_{i=1}^{m} a_{ij}$$
 Valable quand les bornes d'une somme ne dépendent pas de l'indice de l'autre.
 :::
 
-La slide écrit la somme colonne par colonne : $\sum_i a_{i1} + \sum_i a_{i2} + \cdots + \sum_i a_{in}$. Sommer par lignes ou par colonnes donne le même total, puisqu'on additionne les mêmes nombres dans un autre ordre.
+Tel quel, $\sum_i\sum_j a_{ij}$ se calcule ligne par ligne. La slide, elle, regroupe les cases colonne par colonne : $\sum_i a_{i1} + \sum_i a_{i2} + \cdots + \sum_i a_{in}$. Sommer par lignes ou par colonnes donne le même total, puisqu'on additionne les mêmes nombres dans un autre ordre.
 
 :::exemple Un tableau 2 × 3
 Ventes (en milliers d'unités) de 2 magasins ($i$) pour 3 produits ($j$) :

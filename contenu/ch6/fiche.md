@@ -205,11 +205,15 @@ Si toutes les tangentes montent ou sont horizontales, la courbe ne peut pas desc
 
 Le symbole $\iff$ veut dire « si et seulement si » : les deux affirmations sont vraies ensemble. Le symbole $\Rightarrow$ ne va que dans un sens.
 
+**Pourquoi « $f$ croissante » donne $f' \geq 0$ ?** Dans le quotient $\frac{f(x+h) - f(x)}{h}$, le numérateur et $h$ ont alors le même signe (ou le numérateur est nul). Le quotient est donc positif ou nul, et sa limite $f'(x)$ aussi.
+
+**Pourquoi pas $f' > 0$ quand la croissance est stricte ?** Des quotients strictement positifs peuvent avoir 0 pour limite. Pour $x^3$ en 0, le quotient vaut $\frac{h^3}{h} = h^2$ : positif, mais il tend vers 0.
+
 :::erratum Il faut que I soit un intervalle
 La slide 6 écrit seulement $I \subseteq D_f$. Les règles ne sont vraies que si $I$ est un **intervalle** (en un seul morceau). Contre-exemple : $f(x) = -1/x$ sur $I = D_f$, tous les réels sauf 0. On a $f'(x) = 1/x^2 > 0$ partout, pourtant $f(-1) = 1$ et $f(1) = -1$ : $f$ n'est pas croissante sur $I$. Elle l'est sur $]-\infty, 0[$ et sur $]0, +\infty[$ séparément.
 :::
 
-La slide précise aussi que $f' > 0$ est **suffisante mais pas nécessaire** pour la croissance stricte. Exemple : $f(x) = x^3$ est strictement croissante, alors que $f'(x) = 3x^2$ s'annule en 0. Une dérivée positive qui ne s'annule qu'en quelques points isolés suffit.
+La slide précise aussi que $f' > 0$ est **suffisante mais pas nécessaire** pour la croissance stricte. Exemple : $f(x) = x^3$ est strictement croissante, alors que $f'(x) = 3x^2$ s'annule en 0. La slide donne donc une condition plus souple : $f' \geq 0$ sur $I$, avec $f' = 0$ en un nombre fini de points seulement. Il n'y a alors aucun palier, car un palier demanderait $f' = 0$ sur tout un morceau d'intervalle.
 
 ```graph
 {
@@ -229,7 +233,7 @@ La slide précise aussi que $f' > 0$ est **suffisante mais pas nécessaire** pou
 :::
 
 :::exemple Variations de f(x) = x³ − 3x² − 9x + 5
-On dérive (les règles sont en 6.6 et 6.7) : $f'(x) = 3x^2 - 6x - 9 = 3(x+1)(x-3)$.
+On dérive (les règles sont en 6.6 et 6.7) : $f'(x) = 3x^2 - 6x - 9 = 3(x^2 - 2x - 3)$. Deux nombres de somme 2 et de produit $-3$ : $-1$ et 3. Donc $f'(x) = 3(x+1)(x-3)$.
 
 | $x$ | $]-\infty, -1[$ | $-1$ | $]-1, 3[$ | $3$ | $]3, +\infty[$ |
 |---|---|---|---|---|---|
@@ -309,6 +313,8 @@ $$\lim_{x \to a} f(x) = A \quad \text{ou} \quad f(x) \to A \text{ lorsque } x \t
 La slide 9 écrit « $f(x) \to A$ lorsque $x \to A$ ». Il faut lire « lorsque $x \to a$ ». $a$ est l'endroit vers lequel va $x$ ; $A$ est la valeur vers laquelle va $f(x)$. La majuscule change le sens.
 :::
 
+« Aussi proche que l'on veut » est un défi : tu choisis une précision, je trouve une zone autour de $a$ où elle est respectée. Pour $\frac{e^x - 1}{x}$ en 0, tu veux être à moins de $0{,}01$ de 1 ? Il suffit de prendre $x$ entre $-0{,}019$ et $0{,}019$. Tu veux mieux ? Je prends une zone plus petite.
+
 Point clé : la valeur **en** $a$ ne compte pas. Elle peut ne pas exister, comme ici. Seul compte le comportement **autour** de $a$.
 
 ### Les règles de calcul
@@ -327,7 +333,7 @@ Ces règles disent que, tant que rien ne pose problème, on remplace $x$ par $a$
 
 :::exemple Substitution directe
 $$\lim_{x \to 2} \frac{x^2 + 3x}{x+1} = \frac{4 + 6}{3} = \frac{10}{3}$$
-Le dénominateur tend vers 3, pas vers 0 : aucun problème.
+Le dénominateur tend vers 3, pas vers 0 : aucun problème. Avec la règle de la puissance ($r = \frac12$) : $\displaystyle\lim_{x\to 2}\sqrt{x^2+5} = 9^{1/2} = 3$.
 :::
 
 ### Lever une indétermination
@@ -338,7 +344,7 @@ Si la substitution donne $0/0$, on ne peut rien conclure : c'est une **forme ind
 Si $f(x) = g(x)$ pour tout $x$ proche de $a$ (sauf peut-être en $a$), alors $\lim_{x\to a} f(x) = \lim_{x\to a} g(x)$.
 :::
 
-On remplace donc la fonction gênante par une fonction plus simple, égale partout sauf en $a$.
+C'est une conséquence du point clé : la limite ignore ce qui se passe en $a$. On remplace donc la fonction gênante par une fonction plus simple, égale partout sauf en $a$. Exemple : $\dfrac{x^2-1}{x-1}$ n'existe pas en 1, mais elle est égale à $x+1$ partout ailleurs. Sa limite en 1 est donc $1 + 1 = 2$.
 
 :::methode Traiter une forme 0/0
 1. Vérifie que numérateur et dénominateur s'annulent tous les deux en $a$.
@@ -378,7 +384,7 @@ $A$ et $a$ sont des constantes.
 
 **Règle 3.** Multiplier par $A$ étire la courbe verticalement : toutes les pentes sont multipliées par $A$. Exemple : $y = 4x^5$ donne $y' = 4 \cdot 5x^4 = 20x^4$.
 
-**Règle 4.** On descend l'exposant devant, puis on retire 1 à l'exposant. On l'a vérifiée pour $a = 2$ : $(x^2)' = 2x$. Elle vaut pour tout exposant réel, là où l'expression a un sens (pour un exposant quelconque, prends $x > 0$).
+**Règle 4.** On descend l'exposant devant, puis on retire 1 à l'exposant. Elle redonne les calculs de 6.2 : $(x^2)' = 2x$ ; $(x^{-1})' = -x^{-2}$, soit $-\frac14$ en 2 ; $(x^{1/2})' = \frac12x^{-1/2}$, soit $\frac14$ en 4. La preuve générale est à la fin de 6.11. La règle vaut pour tout exposant réel, là où l'expression a un sens (pour un exposant quelconque, prends $x > 0$).
 
 :::exemple La règle de la puissance avec tous les exposants
 - $x$ : c'est $x^1$, dérivée $1$.
@@ -396,21 +402,7 @@ Transforme toute racine et toute fraction du type $1/x^n$ en puissance : $\sqrt[
 La règle 4 vaut quand la variable est **en bas** ($x^a$). Si la variable est **en exposant** ($2^x$), elle ne s'applique pas : voir 6.10.
 :::
 
-### Tableau récapitulatif
-
-| Fonction | Dérivée |
-|---|---|
-| $A$ | $0$ |
-| $x^a$ | $a x^{a-1}$ |
-| $A f(x)$ | $A f'(x)$ |
-| $f \pm g$ | $f' \pm g'$ |
-| $f g$ | $f'g + fg'$ |
-| $f/g$ | $(f'g - fg')/g^2$ |
-| $f(g(x))$ | $f'(g(x))\,g'(x)$ |
-| $e^{g(x)}$ | $e^{g(x)} g'(x)$ |
-| $a^x$ | $a^x \ln a$ |
-| $\ln g(x)$ | $g'(x)/g(x)$ |
-| $\log_a x$ | $1/(x \ln a)$ |
+Le tableau de toutes les dérivées du chapitre est à la fin de 6.11.
 
 ## 6.7 Dérivation des sommes, produits et quotients
 {{slides 13-14}}
@@ -437,14 +429,14 @@ Le profit est $\pi(q) = R(q) - C(q)$, recette moins coût, pour une quantité $q
 $$F = f \cdot g \;\Rightarrow\; F' = f' g + f g'$$
 :::
 
-Pourquoi deux termes ? Vois $f \cdot g$ comme l'aire d'un rectangle de côtés $f$ et $g$. Si les deux côtés grandissent un peu, l'aire gagne une bande de chaque côté : $f' \times g$ d'un côté et $f \times g'$ de l'autre. Le petit coin restant est négligeable.
+Pourquoi deux termes ? Vois $f \cdot g$ comme l'aire d'un rectangle de côtés $f$ et $g$. Si les deux côtés grandissent un peu, l'aire gagne une bande de chaque côté : $f' \times g$ d'un côté et $f \times g'$ de l'autre. Le petit coin restant est négligeable. En chiffres : un rectangle de 3 sur 5 qui passe à $3{,}01$ sur $5{,}02$ gagne $0{,}01 \times 5 + 3 \times 0{,}02 = 0{,}11$ par les bandes, et seulement $0{,}0002$ par le coin.
 
 :::exemple Un produit, vérifié en développant
 $F(x) = (x^2+1)(x^3 - 2x)$.
 
 On pose $f = x^2+1$, $f' = 2x$, $g = x^3 - 2x$, $g' = 3x^2 - 2$.
 
-$F'(x) = 2x(x^3-2x) + (x^2+1)(3x^2-2) = 5x^4 - 3x^2 - 2$.
+$F'(x) = 2x(x^3-2x) + (x^2+1)(3x^2-2) = 2x^4 - 4x^2 + 3x^4 + x^2 - 2 = 5x^4 - 3x^2 - 2$.
 
 Vérification : $F(x) = x^5 - x^3 - 2x$, dont la dérivée est bien $5x^4 - 3x^2 - 2$.
 :::
@@ -463,7 +455,8 @@ Si le prix de vente dépend de la quantité, $p(q) = 50 - 2q$, la recette est $R
 $$F = \frac{f}{g},\; g \neq 0 \;\Rightarrow\; F' = \frac{f' g - f g'}{g^2}$$
 :::
 
-Cela vient de la règle du produit : $f = F g$, donc $f' = F' g + F g'$. On isole $F'$ et on remplace $F$ par $f/g$.
+Cela vient de la règle du produit : $f = F g$, donc $f' = F' g + F g'$. On isole $F'$, on remplace $F$ par $f/g$, puis on multiplie en haut et en bas par $g$ :
+$$F' = \frac{f' - \frac{f}{g}\, g'}{g} = \frac{f' g - f g'}{g^2}$$
 
 :::methode Appliquer la règle du quotient
 1. Écris $f$, $g$, $f'$, $g'$ à part.
@@ -494,7 +487,7 @@ $$F(x) = f(g(x)) \;\Rightarrow\; F'(x) = f'(g(x)) \cdot g'(x)$$
 ou, avec $u = g(x)$ : $\dfrac{dy}{dx} = \dfrac{dy}{du} \cdot \dfrac{du}{dx}$.
 :::
 
-La slide l'écrit en un point $x_0$ : $g$ doit être dérivable en $x_0$, et $f$ dérivable en $g(x_0)$.
+La slide l'écrit en un point $x_0$ : $g$ doit être dérivable en $x_0$, et $f$ dérivable en $g(x_0)$, la valeur qui **entre** dans $f$. Exemple avec $(x^2+1)^5$ en $x_0 = 1$ : $g(1) = 2$ et $g'(1) = 2$. L'extérieur $u^5$ a pour dérivée $5u^4$, soit 80 en $u = 2$. La dérivée vaut donc $80 \times 2 = 160$.
 
 :::intuition Les vitesses se multiplient
 Si $u$ change 3 fois plus vite que $x$, et $y$ change 2 fois plus vite que $u$, alors $y$ change $2 \times 3 = 6$ fois plus vite que $x$.
@@ -517,7 +510,7 @@ Si $u$ change 3 fois plus vite que $x$, et $y$ change 2 fois plus vite que $u$, 
 **d)** $(1+\sqrt x)^4$ : dérivée $4(1+\sqrt x)^3 \cdot \dfrac{1}{2\sqrt x} = \dfrac{2(1+\sqrt x)^3}{\sqrt x}$.
 
 **e)** Produit et composée ensemble, $x^2\sqrt{1+x^2}$ :
-$$2x\sqrt{1+x^2} + x^2 \cdot \frac{2x}{2\sqrt{1+x^2}} = \frac{3x^3 + 2x}{\sqrt{1+x^2}}$$
+$$2x\sqrt{1+x^2} + x^2 \cdot \frac{2x}{2\sqrt{1+x^2}} = \frac{2x(1+x^2) + x^3}{\sqrt{1+x^2}} = \frac{3x^3 + 2x}{\sqrt{1+x^2}}$$
 :::
 
 :::piege Oublier la dérivée intérieure
@@ -570,7 +563,7 @@ C'est la règle de 6.3 appliquée à $f'$. Les mots « convexe » et « concave 
 }
 ```
 
-Pour $f(x) = x^4 - 2x^3$, on factorise $f''(x) = 12x(x-1)$. C'est négatif sur $]0, 1[$ (concave), positif ailleurs (convexe).
+Pour $f(x) = x^4 - 2x^3$, on factorise $f''(x) = 12x(x-1)$. C'est négatif sur $]0, 1[$ : $f$ y est concave. C'est positif avant 0 et après 1 : $f$ est convexe sur chacun de ces deux intervalles.
 
 :::eco Des rendements qui ralentissent
 Une production $Q(L) = \sqrt{L}$, avec $L$ le nombre d'heures de travail, a $Q'(L) = \frac{1}{2\sqrt L} > 0$ et $Q''(L) = -\frac14 L^{-3/2} < 0$. Produire davantage reste possible, mais chaque heure ajoutée rapporte moins que la précédente.
@@ -638,7 +631,7 @@ $$f(x) = a^x \Rightarrow f'(x) = a^x \ln a \qquad (a > 0)$$
 Exemples : $(2^x)' = 2^x \ln 2$. Avec une composée : $(3^{x^2})' = 3^{x^2} \ln 3 \cdot 2x$. Si $a > 1$, $\ln a > 0$ et la fonction croît. Si $0 < a < 1$, $\ln a < 0$ et elle décroît.
 
 :::eco Un capital à intérêts composés
-Un capital de 1 000 euros à $5\ \%$ par an vaut $K(t) = 1000 \times 1{,}05^t$ après $t$ années. Alors $K'(t) = K(t) \ln 1{,}05$. Au départ, $K'(0) \approx 48{,}79$ euros par an. Le taux relatif $K'/K = \ln 1{,}05 \approx 0{,}0488$ est constant : c'est la marque d'une croissance exponentielle. Il est un peu inférieur à $0{,}05$, car il mesure une croissance continue et non une hausse sur une année entière.
+Un capital de 1 000 euros à $5\ \%$ par an vaut $K(t) = 1000 \times 1{,}05^t$ après $t$ années. Alors $K'(t) = K(t) \ln 1{,}05$. Au départ, $K'(0) \approx 48{,}79$ euros par an. Le taux relatif $K'/K = \ln 1{,}05 \approx 0{,}0488$ est constant : c'est la marque d'une croissance exponentielle. Pourquoi 48,79 et pas 50 ? C'est la vitesse au tout début. Le capital grossit pendant l'année, donc la vitesse augmente : au bout d'un an, le gain est bien de 50 euros.
 :::
 
 ## 6.11 La dérivée des fonctions logarithmes
@@ -725,6 +718,27 @@ $$y = \log_a x \Rightarrow y' = \frac{1}{\ln a} \cdot \frac1x \qquad (x > 0,\; a
 :::
 
 Exemple : pour $\log_{10} x$ en $x = 10$, la pente vaut $\dfrac{1}{10 \ln 10} \approx 0{,}0434$.
+
+### La règle de la puissance, démontrée
+
+Pour $x > 0$, on écrit $x^a = e^{a \ln x}$ et on dérive avec la règle de $e^{g(x)}$, où $g'(x) = \frac ax$ :
+$$(x^a)' = e^{a \ln x} \cdot \frac{a}{x} = x^a \cdot \frac{a}{x} = a x^{a-1}$$
+
+### Toutes les dérivées du chapitre
+
+| Fonction | Dérivée |
+|---|---|
+| $A$ | $0$ |
+| $x^a$ | $a x^{a-1}$ |
+| $A f(x)$ | $A f'(x)$ |
+| $f \pm g$ | $f' \pm g'$ |
+| $f g$ | $f'g + fg'$ |
+| $f/g$ | $(f'g - fg')/g^2$ |
+| $f(g(x))$ | $f'(g(x))\,g'(x)$ |
+| $e^{g(x)}$ | $e^{g(x)} g'(x)$ |
+| $a^x$ | $a^x \ln a$ |
+| $\ln h(x)$ | $h'(x)/h(x)$ |
+| $\log_a x$ | $1/(x \ln a)$ |
 
 ## À retenir
 

@@ -165,3 +165,14 @@ Soit $P(x) = x^3 + kx^2 - 5x + 6$, où $k$ est une constante.
 **d)** Détermine le domaine de définition de $f(x) = \ln(P(x))$.
 
 @indice: Pour la dernière question, fais un tableau de signes avec les trois facteurs.
+
+### 4.15 | examen | Production : puissance et exponentielle
+La production d'un atelier est $Y = A L^r$, où $L > 0$ est le nombre de travailleurs, $A$ et $r$ des constantes. On observe $Y = 12$ pour $L = 1$ et $Y = 48$ pour $L = 16$.
+
+**a)** Détermine $A$ et $r$.
+
+**b)** Combien de travailleurs faut-il pour produire $84$ ?
+
+**c)** L'atelier garde $16$ travailleurs, mais $A$ augmente de $3\,\%$ par an. Écris la production $Y(t)$ après $t$ années et calcule le temps nécessaire pour qu'elle augmente de $50\,\%$.
+
+@indice: Remplace d'abord L par 1.

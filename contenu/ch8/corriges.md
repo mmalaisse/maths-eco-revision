@@ -33,7 +33,7 @@
 
 **b)** **$s(1,5) = 2$**. Vérification : $f(5) = 5$, donc $(5 - (-3))/4 = 2$.
 
-**c)** $x - 3$ est strictement croissante. Le même calcul avec un $a$ quelconque donne $s(a,x) = x + a - 4$, croissante aussi. Par la caractérisation par la pente, **$f$ est strictement convexe**. Confirmation : $f''(x) = 2 > 0$.
+**c)** $x - 3$ est strictement croissante. Le théorème le demande pour **tout** $a$ : $f(x) - f(a) = x^2 - a^2 - 4(x-a) = (x-a)(x+a-4)$, donc $s(a,x) = x + a - 4$, croissante aussi. Par la caractérisation par la pente, **$f$ est strictement convexe**. Confirmation : $f''(x) = 2 > 0$.
 
 ### 8.5
 @reponses: b) v(0) = 3 ; c) w(1) = 0 ; d) q(0) = 0 ; d) q(2) = -4 ; d) q(4) = 0
@@ -103,7 +103,7 @@ On cherche $p$ tel que $f(x) \le 5 + p(x-2)$ pour tout $x$.
 **d)** Avant $4$ unités, chaque unité en plus coûte moins que la précédente : l'entreprise profite de sa taille. Après $4$, chaque unité coûte plus cher : les capacités saturent. **Le point d'inflexion est le moment où le coût marginal cesse de baisser et se met à monter.**
 
 ### 8.11
-@reponses: b) abscisse d'inflexion = 2 ; d) quantité = 1
+@reponses: b) abscisse d'inflexion = 2 ; d) q* = 1
 
 **a)** Règle du produit : $R'(q) = e^{-q} - q e^{-q} = (1-q)e^{-q}$. Puis $R''(q) = -e^{-q} - (1-q)e^{-q} = (q-2)e^{-q}$. **$R'(q) = (1-q)e^{-q}$ et $R''(q) = (q-2)e^{-q}$.**
 
@@ -111,12 +111,12 @@ On cherche $p$ tel que $f(x) \le 5 + p(x-2)$ pour tout $x$.
 
 **c)** Pente : $R'(2) = -e^{-2}$. Tangente : $y = 2e^{-2} - e^{-2}(q - 2)$, soit **$y = e^{-2}(4 - q)$**.
 
-**d)** $R'$ a le signe de $1 - q$ : positive avant $1$, négative après. **La recette est maximale en $q = 1$** et vaut $e^{-1} \approx 0{,}368$. $R''(1) = -e^{-1} < 0$ : **la fonction y est bien concave**.
+**d)** $(1-q)e^{-q} = 0$ donne **$q^* = 1$**, et $R(1) = e^{-1} \approx 0{,}368$. La tangente en $1$ est horizontale : $y = e^{-1}$. Sur $[0, 2]$, $R$ est concave, donc sous cette tangente : $R(q) \le R(1)$. Pour $q > 2$, $R$ est convexe et l'argument ne vaut plus. Mais $R'(q) < 0$ : la recette décroît, donc $R(q) \le R(2) \le R(1)$. **La recette est maximale en $q^* = 1$.**
 
 ### 8.12
 @reponses: b) abscisse positive d'inflexion = 1 ; b) ordonnée en ce point = -5
 
-**a)** $f_k'(x) = 4x^3 + 2kx$ et $f_k''(x) = 12x^2 + 2k$. La plus petite valeur de $f_k''$ est $2k$, en $x = 0$. Il faut $f_k'' \ge 0$ partout. **$f_k$ est convexe sur $\mathbb{R}$ si et seulement si $k \ge 0$.**
+**a)** $f_k'(x) = 4x^3 + 2kx$ et $f_k''(x) = 12x^2 + 2k$. La plus petite valeur de $f_k''$ est $2k$, en $x = 0$. Il faut $f_k'' \ge 0$ partout, donc $2k \ge 0$. **$f_k$ est convexe sur $\mathbb{R}$ si et seulement si $k \ge 0$.**
 
 **b)** $f''(x) = 12x^2 - 12 = 12(x-1)(x+1)$. Positive si $x < -1$ ou $x > 1$, négative entre $-1$ et $1$. Le signe change en $-1$ et en $1$. $f(\pm 1) = 1 - 6 = -5$. **Points d'inflexion $(-1, -5)$ et $(1, -5)$ ; concave sur $[-1, 1]$, convexe sur $]-\infty, -1]$ et sur $[1, +\infty[$.**
 

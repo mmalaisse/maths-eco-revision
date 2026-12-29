@@ -3,7 +3,7 @@
 
 Une fonction peut monter de deux façons. Elle peut monter de moins en moins vite, comme la production d'un champ quand tu ajoutes des ouvriers. Ou monter de plus en plus vite, comme un capital placé à intérêts composés. La concavité et la convexité décrivent cette **courbure**. Elle ne dit pas si la fonction monte ou descend : elle dit comment la pente évolue.
 
-L'outil de la slide est le **segment** (on l'appelle aussi **corde** ou **sécante**). Choisis deux points sur le graphe de la fonction et relie-les par un trait droit.
+L'outil de la slide est le **segment** qui joint deux points du graphe. On l'appelle une **corde** ; la droite entière qui le prolonge est une **sécante**. Choisis deux points sur le graphe de la fonction et relie-les par un trait droit.
 
 - Si le graphe passe toujours **sous** la corde (ou sur elle), quelle que soit la paire de points, la fonction est **convexe**. Elle a une forme de bol.
 - Si le graphe passe toujours **au-dessus** de la corde (ou sur elle), la fonction est **concave**. Elle a une forme de cloche, ou de voûte.
@@ -34,9 +34,7 @@ Attention au sens de la phrase : la slide parle de la position du **segment**. �
 Convexe : le graphe « retient l'eau », comme un bol ($x^2$). Concave : le graphe « laisse couler l'eau », comme une voûte ($-x^2$). Retiens les deux modèles : $x^2$ est convexe, $-x^2$ est concave.
 :::
 
-:::erratum Il s'agit de segments qui joignent deux points du graphe
-La slide dit « chaque segment de droite est entièrement situé au-dessus (en dessous) de son graphe ». Pris à la lettre, cela vise n'importe quel segment du plan. Il faut lire : chaque segment **joignant deux points du graphe**. De plus, le segment a le droit de toucher le graphe (il le touche toujours à ses deux extrémités) : « au-dessus » veut dire « jamais en dessous ».
-:::
+« Chaque segment » veut dire : chaque segment **qui joint deux points du graphe**. Il a le droit de toucher le graphe (il le fait toujours à ses deux extrémités).
 
 ## 8.2 Définitions
 {{slides 3-7}}
@@ -98,7 +96,11 @@ Prends $f(x) = \sqrt{x}$, $a = 1$, $b = 9$ et $\lambda = 0{,}25$.
 Un seul calcul ne **prouve** pas la concavité : la définition exige l'inégalité pour **tous** les $a$, $b$, $\lambda$. En revanche, un seul cas qui la viole suffit à prouver que la fonction n'est **pas** concave.
 
 :::exemple Prouver que x² est convexe avec la définition
-Il faut comparer $\lambda c^2 + (1-\lambda) d^2$ (corde) et $(\lambda c + (1-\lambda) d)^2$ (graphe). Développe la différence corde moins graphe. On trouve :
+Il faut comparer $\lambda c^2 + (1-\lambda) d^2$ (corde) et $(\lambda c + (1-\lambda) d)^2$ (graphe). Développe la différence corde moins graphe :
+
+1. Le carré vaut $\lambda^2 c^2 + 2\lambda(1-\lambda)cd + (1-\lambda)^2 d^2$.
+2. Termes en $c^2$ : $\lambda - \lambda^2 = \lambda(1-\lambda)$. Termes en $d^2$ : $(1-\lambda) - (1-\lambda)^2 = \lambda(1-\lambda)$.
+3. Il reste $\lambda(1-\lambda)(c^2 - 2cd + d^2)$, donc :
 
 $$\lambda c^2 + (1-\lambda) d^2 - (\lambda c + (1-\lambda) d)^2 = \lambda(1-\lambda)(c-d)^2$$
 
@@ -195,6 +197,8 @@ Pour $a$ quelconque fixé dans $I$, avec $s(a,x) = \frac{f(x)-f(a)}{x-a}$ ($x \n
 Pose-toi au point $a$ et vise un second point du graphe qui se déplace vers la droite. Sur un bol (convexe), tu dois lever le regard de plus en plus : la pente de ta ligne de visée augmente. Sur une voûte (concave), tu dois le baisser : la pente diminue.
 :::
 
+**Le lien avec la définition.** Prends $f$ convexe et $a < x < y$. Le graphe en $x$ est sous la corde qui va de $a$ à $y$ : $f(x) \le f(a) + s(a,y)(x-a)$. Soustrais $f(a)$ et divise par $x - a > 0$ : il reste $s(a,x) \le s(a,y)$. La pente est donc croissante.
+
 :::exemple Deux pentes calculées
 Avec $f(x) = x^2$ et $a = 1$ : $s(1,x) = \frac{x^2 - 1}{x - 1} = x + 1$. C'est une fonction croissante de $x$, donc $x^2$ est convexe (le calcul marche pareil pour tout $a$ : $s(a,x) = x + a$).
 
@@ -230,7 +234,7 @@ Exemple : $x^2 + e^x$ est convexe (deux convexes). $\sqrt{x} - x^2$ est concave 
 Si tu additionnes une fonction concave et une fonction convexe, la règle ne dit **rien**. Exemple : $x^3 - 3x^2$ n'est ni concave ni convexe sur $\mathbb{R}$. Il faut alors la dérivée seconde. Même prudence pour le **produit** : aucune règle générale.
 :::
 
-### Minimum et maximum : attention, la slide se trompe à moitié
+### Minimum et maximum
 
 La fonction $h(x) = \min\{f(x), g(x)\}$ prend, en chaque $x$, la plus petite des deux valeurs. Son graphe suit la courbe la plus basse. La fonction $\max\{f(x), g(x)\}$ suit la courbe la plus haute.
 
@@ -351,7 +355,11 @@ La **réciproque** $f^{-1}$ défait ce que fait $f$ : si $y = f(x)$, alors $x = 
 Croissante : la courbure s'inverse. Décroissante : la courbure se conserve.
 :::
 
-**Pourquoi** : en notant $x = f^{-1}(y)$, on a $(f^{-1})'(y) = 1/f'(x)$, puis
+**Pourquoi** (si $f$ est deux fois dérivable et $f' \ne 0$) : on part de $f^{-1}(f(x)) = x$ et on dérive deux fois.
+
+1. Première fois : $(f^{-1})'(f(x))\, f'(x) = 1$, donc $(f^{-1})'(f(x)) = 1/f'(x)$.
+2. Seconde fois, avec la formule de $h''$ des composées : $(f^{-1})''(f(x))\,[f'(x)]^2 + (f^{-1})'(f(x))\, f''(x) = 0$.
+3. On remplace $(f^{-1})'(f(x))$ par $1/f'(x)$ et on isole, avec $y = f(x)$ :
 
 $$(f^{-1})''(y) = -\frac{f''(x)}{[f'(x)]^3}$$
 
@@ -363,7 +371,7 @@ $e^x$ est croissante et convexe. Sa réciproque $\ln x$ est croissante et concav
 
 ```graph
 {
-  "x": [-3, 4], "y": [-3, 4], "xlabel": "x", "ylabel": "y",
+  "x": [-3, 4], "y": [-3, 4], "xlabel": "x", "ylabel": "y", "orthonorme": true,
   "courbes": [
     {"f": "exp(x)", "label": "eˣ (convexe)", "couleur": "bleu"},
     {"f": "ln(x)", "label": "ln x (concave)", "couleur": "rose"},
@@ -471,9 +479,13 @@ Pour $f$ dérivable sur un intervalle ouvert $I$ :
 - $f$ est convexe si et seulement si, pour tous $a, x \in I$ : $f(x) \ge f(a) + f'(a)(x-a)$ (graphe **au-dessus** de toutes ses tangentes).
 :::
 
-:::erratum La slide 14 écrit « si », c'est « si et seulement si »
-La slide dit « $f$ est concave **si** $f(x) \le f(a) + f'(a)(x-a)$ ». Ce n'est pas faux, mais c'est incomplet pour une « caractérisation ». L'implication inverse est vraie aussi (slide 13, conditions nécessaires) : pour une fonction dérivable sur un intervalle ouvert, c'est une **équivalence**.
+La slide 14 écrit seulement « si ». Le premier théorème de la slide 13 donne l'autre sens : c'est bien une **équivalence**.
+
+:::formule Tangente horizontale d'une fonction concave ou convexe
+Soit $f$ dérivable sur un intervalle ouvert $I$ et $a \in I$ avec $f'(a) = 0$. Si $f$ est concave, $f(a)$ est la **plus grande** valeur de $f$ sur $I$. Si $f$ est convexe, c'est la **plus petite**.
 :::
+
+**Pourquoi** : si $f$ est concave et $f'(a) = 0$, l'inégalité des tangentes devient $f(x) \le f(a) + 0$ pour tout $x$. C'est pour cela que les profits concaves sont pratiques : résoudre $f' = 0$ donne directement le maximum.
 
 :::piege Cordes et tangentes vont en sens inverse
 Fonction concave : graphe **au-dessus** des cordes mais **en dessous** des tangentes. Fonction convexe : graphe **en dessous** des cordes mais **au-dessus** des tangentes. Fais un dessin de $-x^2$ en cas de doute.
@@ -512,9 +524,7 @@ Si $f$ est continue sur l'intervalle $I$ et deux fois dérivable à l'intérieur
 - $f$ est **concave** sur $I$ si et seulement si $f''(x) \le 0$ à l'intérieur de $I$.
 :::
 
-:::erratum La condition porte sur l'intérieur de I
-La slide 16 demande $f''(x) \ge 0$ « pour tout $x \in I$ », alors qu'elle suppose seulement $f$ deux fois dérivable **à l'intérieur** de $I$. Aux bords, $f''$ peut ne pas exister : $\sqrt{x}$ est concave sur $[0, +\infty[$ mais n'a pas de dérivée en $0$. La condition se vérifie sur l'intérieur.
-:::
+La slide 16 écrit « pour tout $x \in I$ », mais $f''$ peut ne pas exister aux extrémités : on vérifie le signe **à l'intérieur**. Exemple : $\sqrt{x}$ n'est pas dérivable en $0$, mais elle y est continue et $f'' < 0$ pour $x > 0$. Elle est concave sur $[0, +\infty[$ tout entier.
 
 :::methode Étudier la courbure d'une fonction
 1. Détermine le domaine. Il doit être un intervalle (sinon, traite chaque intervalle à part).
@@ -589,12 +599,10 @@ Avec $0 < a < 1$, la production **augmente** toujours. C'est le **supplément** 
 Une même fonction peut être concave à un endroit et convexe ailleurs. Le point où la courbure bascule s'appelle un **point d'inflexion**. Sur une route, c'est l'endroit où tu passes d'un virage à gauche à un virage à droite.
 
 :::def Point d'inflexion
-Pour $f$ deux fois dérivable, $c$ est l'abscisse d'un point d'inflexion s'il existe un intervalle $]a, b[$ autour de $c$ tel que $f''$ **change de signe** en $c$ : positive sur $]a, c[$ et négative sur $]c, b[$, ou l'inverse. Le point lui-même est $(c, f(c))$.
+Pour $f$ deux fois dérivable, $c$ est l'abscisse d'un point d'inflexion s'il existe un intervalle $]a, b[$ autour de $c$ tel que $f'' \ge 0$ sur $]a, c[$ et $f'' \le 0$ sur $]c, b[$, ou l'inverse. Le point lui-même est $(c, f(c))$.
 :::
 
-:::erratum La définition avec des inégalités larges laisse passer les droites
-La slide 18 demande $f'' \ge 0$ d'un côté et $f'' \le 0$ de l'autre. Pour $f(x) = 2x+1$, on a $f'' = 0$ partout : les deux conditions sont vraies autour de **n'importe quel** $c$. Tous les points d'une droite seraient des points d'inflexion, ce qui n'a pas de sens, puisque la courbure ne change pas. Il faut un vrai changement de signe : $f'' > 0$ d'un côté et $f'' < 0$ de l'autre, près de $c$.
-:::
+En pratique, cherche un vrai **changement de signe** de $f''$. Les inégalités larges ne posent question que sur un morceau de droite : $f'' = 0$ partout, la courbure ne bascule pas, et parler d'inflexion n'apporte rien.
 
 :::formule Test des points d'inflexion
 Si $f''$ est continue sur $I$ et $c$ est intérieur à $I$ :
@@ -608,7 +616,7 @@ Si $f''$ est continue sur $I$ et $c$ est intérieur à $I$ :
 :::methode Trouver les points d'inflexion
 1. Détermine le domaine de $f$.
 2. Calcule $f''$ et factorise-la.
-3. Résous $f''(x) = 0$. Note aussi les points du domaine où $f''$ n'existe pas. Ce sont les **candidats**.
+3. Résous $f''(x) = 0$. Les solutions sont les **candidats**.
 4. Fais le tableau de signes de $f''$.
 5. Garde seulement les candidats où le signe change.
 6. Calcule $f(c)$ pour donner les coordonnées du point.
@@ -622,7 +630,7 @@ $f(x) = x^3 - 6x^2 + 9x + 1$ sur $\mathbb{R}$.
 - $f'' < 0$ pour $x < 2$ (concave), $f'' > 0$ pour $x > 2$ (convexe). Le signe change.
 - $f(2) = 8 - 24 + 18 + 1 = 3$.
 
-Le point d'inflexion est $(2, 3)$. La tangente y a pour pente $f'(2) = -3$ et elle **traverse** la courbe.
+Le point d'inflexion est $(2, 3)$. La tangente y a pour pente $f'(2) = -3$. Elle **traverse** la courbe : le graphe est sous la tangente du côté concave, au-dessus du côté convexe.
 :::
 
 ```graph
@@ -650,10 +658,19 @@ Pour $f(x) = x^4$ : $f''(x) = 12x^2$, donc $f''(0) = 0$. Mais $f''$ est positive
 }
 ```
 
+:::exemple Deux points d'inflexion : la courbe en cloche
+$h(x) = e^{-x^2}$ sur $\mathbb{R}$.
+
+- $h'(x) = -2x\,e^{-x^2}$, puis $h''(x) = -2e^{-x^2} + 4x^2e^{-x^2} = (4x^2 - 2)\,e^{-x^2}$.
+- L'exponentielle est positive : le signe est celui de $4x^2 - 2$, nul en $x = \pm\frac{1}{\sqrt2} \approx \pm 0{,}707$, négatif entre les deux, positif à l'extérieur.
+
+$h$ est concave entre ces deux valeurs et convexe de part et d'autre. Il y a deux points d'inflexion, à la hauteur $e^{-1/2} \approx 0{,}607$.
+:::
+
 Autre piège : $1/x$ est concave à gauche de $0$ et convexe à droite, mais $0$ n'est pas dans le domaine. Il n'y a pas de point, donc pas de point d'inflexion.
 
 :::eco Coût de production
-Une fonction de coût est souvent d'abord concave (le coût marginal baisse : on profite de la taille) puis convexe (le coût marginal monte : les capacités saturent). Au point d'inflexion, le **coût marginal est minimal**.
+Une fonction de coût est souvent d'abord concave (le coût marginal baisse : on profite de la taille) puis convexe (le coût marginal monte : les capacités saturent). Au point d'inflexion, le **coût marginal est minimal** : $C''$ est la dérivée de $C'$, donc si $C''$ passe de négative à positive, $C'$ descend puis remonte.
 :::
 
 ## À retenir

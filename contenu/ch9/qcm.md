@@ -59,7 +59,7 @@
 - [ ] $-2$
 - [x] $18$
 - [ ] $0$
-> $f'(x) = 3 - 3x^2$ s'annule en $-1$ (intérieur) et en $1$ (bord). $f(-3) = -9 + 27 = 18$, $f(-1) = -2$, $f(1) = 2$. Répondre $2$ oublie le bord gauche. $-2$ est le minimum.
+> $f'(x) = 3 - 3x^2$ s'annule en $-1$ (intérieur) et en $1$ (bord). $f(-3) = -9 + 27 = 18$, $f(-1) = -2$, $f(1) = 2$. Répondre $2$ oublie le bord gauche. $-2$ est le minimum. $0$ est la valeur de la dérivée, pas celle de $f$.
 
 ### Profit : $R(Q) = 30Q$, $C(Q) = Q^2 + 6Q + 20$. La quantité optimale est :
 - [ ] $15$
@@ -93,8 +93,8 @@
 - [ ] $c$ est un point d'inflexion
 - [ ] $c$ n'est pas un extremum
 - [x] le test de la dérivée seconde ne permet pas de conclure
-- [ ] $f$ est constante
-> $x^4$ a un minimum en $0$, $-x^4$ un maximum, $x^3$ une inflexion : les trois ont $f'(0) = f''(0) = 0$. Affirmer « inflexion » généralise à tort le cas $x^3$.
+- [ ] $f$ a un minimum local en $c$, car $f''(c) \ge 0$
+> $x^4$ a un minimum en $0$, $-x^4$ un maximum, $x^3$ une inflexion : les trois ont $f'(0) = f''(0) = 0$. Affirmer « inflexion » généralise à tort le cas $x^3$. La dernière réponse prend une condition nécessaire pour une condition suffisante.
 
 ### $f$ a un minimum local en un point intérieur $c$ ($f$ deux fois dérivable). Ce qui est forcément vrai :
 - [ ] $f''(c) > 0$

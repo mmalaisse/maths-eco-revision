@@ -97,6 +97,15 @@ der('x^x', (x) => x ** x, (x) => x ** x * (ln(x) + 1));
 eq('x^x en 2', d((x) => x ** x, 2), 6.77, 1e-3);
 eq('log10', d(Math.log10, 10), 0.0434, 1e-3);
 
+// ---------- Ajouts de la reprise ----------
+for (let x = -0.019; x <= 0.019; x += 0.0007) vrai('précision 0,01', abs(g(x) - 1) < 0.01);
+eq('lim racine', lim((x) => sqrt(x * x + 5), 2), 3);
+eq('lim (x²-1)/(x-1)', lim((x) => (x * x - 1) / (x - 1), 1), 2);
+eq('rectangle', 3.01 * 5.02 - 15, 0.1102, 1e-9);
+eq('(x²+1)^5 en 1', d((x) => (x * x + 1) ** 5, 1), 160);
+eq('gain en un an', K(1) - K(0), 50, 1e-9);
+[-1.5, 0.3, 2].forEach((a) => der(`x^${a}`, (x) => x ** a, (x) => a * x ** (a - 1)));
+
 // ---------- Exercices ----------
 // 6.1
 eq('6.1a', d((x) => 3 * x ** 4 - 2 * x * x + 5 * x - 7, 1), 13);

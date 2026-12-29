@@ -63,6 +63,9 @@ eq('cap 1', 1000 * puiss(1.05, 1), 1050); eq('cap 2', 1000 * puiss(1.05, 2), 110
 eq('P20', 5.1 * puiss(1.035, 20), 10.15, 0.005); eq('P40', 5.1 * puiss(1.035, 40), 20.19, 0.005); eq('P60', 5.1 * puiss(1.035, 60), 40.18, 0.005);
 eq('t2 pop', racines(t => Math.pow(1.035, t) - 2, 0, 60)[0], 20.15, 0.005);
 eq('t2 5%', racines(t => Math.pow(1.05, t) - 2, 0, 60)[0], 14.21, 0.005);
+for (const x of [-3, 0.4, 2, 9]) eq('carré complété', 2 * x * x - 12 * x + 10, 2 * (x - 3) ** 2 - 8);
+eq('carré complété, racines', 2 * 1 - 12 + 10, 0); eq('carré complété, racine 5', 2 * 25 - 60 + 10, 0);
+eq('reste x+3', (-3) ** 3 - 2 * -3 + 5, -16);
 eq('ln4', racines(u => Math.exp(u) - 4, 0, 3)[0], 1.386, 5e-4);
 eq('3e2x', racines(x => 3 * Math.exp(2 * x) - 12, -2, 3)[0], 0.693, 5e-4);
 eq('log2 10', racines(u => 2 ** u - 10, 0, 6)[0], 3.322, 5e-4);
@@ -104,6 +107,9 @@ for (let x = -5; x <= 6; x += 0.01) {
   if ((P14(x) > 0) !== ((x > -2 && x < 1) || x > 3)) { ok('4.14 domaine en ' + x, false); break; }
 }
 ok('4.14 domaine', true);
+
+const r15 = racines(r => 12 * 16 ** r - 48, 0.0003, 2)[0], Y = L => 12 * L ** r15;
+att['4.15'] = [48 / 16 ** r15, r15, racines(L => Y(L) - 84, 1, 200)[0], racines(t => 1.03 ** t - 1.5, 0, 50)[0]];
 
 // lecture des réponses dans corriges.md
 const base = new URL('../../contenu/ch4/', import.meta.url);

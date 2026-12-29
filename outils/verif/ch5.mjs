@@ -68,6 +68,12 @@ const pm = x => x <= 0 ? -x : x <= 1 ? x * x : 1.5;
 eq("P1P2", hypot(9, -4), sqrt(97)); eq("√97", sqrt(97), 9.85, 5e-3);
 meme("cercle fiche", x => x * x + 3 * 3 + 8 * x - 2 * 3 + 8, x => (x + 4) ** 2 + (3 - 1) ** 2 - 9, -8, 2);
 
+// ajouts de la reprise
+meme("√(3-x)", x => (m => m(x - 3))(u => sqrt(-u)), x => sqrt(3 - x), -10, 3);
+eq("zéros profit", (16 - sqrt(256 - 112)) / 2, zeros(P, 0, 10.01)[0]);
+{ const f = x => sqrt(x - 2) + 1, i = x => (x - 1) ** 2 + 2; meme("réciproque √(x-2)+1", x => i(f(x)), x => x, 2, 40); eq("f(6)", f(6), 3); eq("i(0)", i(0), 3); eq("f(3)", f(3), 2); }
+{ const t = 0.3, d = 4; meme("impôt proportionnel", y => t * y - t * (y - d), () => t * d, 5, 100); }
+
 // ---- corrigés : les valeurs de @reponses sont lues dans le fichier
 const txt = readFileSync(new URL("../../contenu/ch5/corriges.md", import.meta.url), "utf8");
 const rep = id => {

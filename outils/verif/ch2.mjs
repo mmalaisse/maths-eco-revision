@@ -69,6 +69,13 @@ eq('1.03^4', pow(1.03, 4), 1.12550881);
 }
 eq('somme ij', S(1, 2, (i) => S(1, 3, (j) => i*j)), 18);
 
+ok('soustraction inégalités', 5 > 4 && 3 > 1 && 5 - 3 < 4 - 1);
+{ // choix de 2 parenthèses sur 4, compté à la main
+  let n = 0; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if (i !== j) n++;
+  eq('choix ordonnés', n, 12); eq('choix 2 parmi 4', n/2, C(4, 2));
+}
+same('(√a+√b)²', (a, b) => (Math.sqrt(a*a) + Math.sqrt(b*b))**2, (a, b) => a*a + b*b + 2*Math.abs(a)*Math.abs(b));
+
 // ---- Exercices
 eq('2.1a', pow(2,5)*pow(2,-3)/pow(2,4), 0.25);
 same('2.1b', (x, y) => (3*x*x*y)**3 / (9*x**4*y**5), (x, y) => 3*x*x/(y*y));

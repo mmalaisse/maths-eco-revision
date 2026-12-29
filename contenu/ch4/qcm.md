@@ -73,7 +73,7 @@
 - [ ] Exactement 4
 - [ ] De 1 à 4
 - [ ] Au plus 3
-> Il en a au maximum 4, parfois aucune, comme $x^4 + 1$. « Exactement 4 » oublie ce cas. « De 1 à 4 » n'est vrai pour aucune raison en degré pair. 3 est le nombre maximal de tournants.
+> Il en a au maximum 4, parfois aucune, comme $x^4 + 1$. « Exactement 4 » oublie ce cas. « De 1 à 4 » suppose qu'il y a toujours une racine : c'est garanti en degré impair seulement. 3 est le nombre maximal de tournants.
 
 ### Quel est le reste de la division de $x^3 + 2x - 1$ par $x + 2$ ?
 - [ ] $11$
@@ -87,7 +87,7 @@
 - [ ] Il a au moins une racine parmi les diviseurs de 6
 - [ ] Il a 6 racines
 - [x] Ses racines entières, s'il y en a, divisent 6
-> La règle ne concerne que les racines entières. $(2x-1)(x-6) $ a la racine $1/2$, et $x^2 + x + 6$ n'a aucune racine réelle. Le terme indépendant ne donne pas le nombre de racines.
+> La règle ne concerne que les racines entières. $(2x-1)(x-6)$ a la racine $1/2$, et $x^2 + x + 6$ n'a aucune racine réelle. Le terme indépendant ne donne pas le nombre de racines.
 
 ### Laquelle de ces fonctions est exponentielle ?
 - [ ] $f(x) = x^3$
@@ -134,6 +134,6 @@
 ### Que vaut $\log_3 20$ ?
 - [ ] $\ln 20 - \ln 3$
 - [ ] $\ln 3 / \ln 20$
-- [ ] $\ln(20/3)$
+- [ ] $\ln(20)/3$
 - [x] $\ln 20 / \ln 3$
-> Changement de base : $\log_a x = \ln x / \ln a$. Les réponses avec une différence confondent quotient de logarithmes et logarithme d'un quotient. $\ln 3/\ln 20$ inverse la fraction.
+> Changement de base : $\log_a x = \ln x / \ln a$. $\ln 20 - \ln 3$ confond quotient de logarithmes et logarithme d'un quotient. $\ln(20)/3$ divise par la base au lieu de son logarithme. $\ln 3/\ln 20$ inverse la fraction.

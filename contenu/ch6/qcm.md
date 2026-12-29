@@ -24,7 +24,7 @@
 - [x] $3x^2 - 6x + 1$
 - [ ] $x^2 + 2x + 1$
 - [ ] $2x^2 - 6x$
-> Produit : $2x(x-3) + (x^2+1) = 3x^2 - 6x + 1$. $2x$ est le produit des dérivées, erreur classique. $2x^2 - 6x$ oublie le deuxième terme.
+> Produit : $2x(x-3) + (x^2+1) = 3x^2 - 6x + 1$. $2x$ est le produit des dérivées, erreur classique. $x^2+2x+1$ oublie de multiplier $2x$ par $x-3$. $2x^2 - 6x$ oublie le deuxième terme.
 
 ### Quelle est la dérivée de $\dfrac{x}{x+1}$ ?
 - [ ] $1$
@@ -44,8 +44,8 @@
 - [ ] $e^{4x}$
 - [ ] $4x\,e^{4x-1}$
 - [x] $4e^{4x}$
-- [ ] $e^4$
-> $(e^{g})' = e^{g} g'$ avec $g' = 4$. $e^{4x}$ oublie $g'$. La deuxième réponse applique la règle de la puissance à une exponentielle.
+- [ ] $4e^4$
+> $(e^{g})' = e^{g} g'$ avec $g' = 4$. $4e^4$ remplace l'exposant par sa dérivée, alors qu'il ne change pas. $e^{4x}$ oublie $g'$. La deuxième réponse applique la règle de la puissance à une exponentielle.
 
 ### Quelle est la dérivée de $3^x$ ?
 - [ ] $x\,3^{x-1}$
@@ -87,7 +87,7 @@
 - [ ] $[0, +\infty[$
 - [ ] $]-\infty, -2]$
 - [ ] $[-4, 4]$
-> $f'(x) = 3(x-2)(x+2)$ est négative entre $-2$ et $2$. Avant $-2$, $f'$ est positive. $[-4, 4]$ vient de l'erreur $x^2 = 16$ au lieu de $x^2 = 4$.
+> $f'(x) = 3(x-2)(x+2)$ est négative entre $-2$ et $2$. Avant $-2$, $f'$ est positive. Sur $[0, +\infty[$, c'est $f''(x) = 6x$ qui est positive : cela renseigne sur la convexité. $[-4, 4]$ vient de $x^2 = 4$ dont on oublie de prendre la racine.
 
 ### Le coût est $C(q) = q^2 + 3q + 10$. Que vaut le coût marginal en $q = 5$ ?
 - [ ] $50$
@@ -129,7 +129,7 @@
 - [x] $\dfrac{1}{x \ln 10}$
 - [ ] $\dfrac{\ln 10}{x}$
 - [ ] $\dfrac{1}{10x}$
-> $\log_{10} x = \ln x / \ln 10$. $1/x$ ne vaut que pour la base $e$. $\ln 10$ se place au dénominateur.
+> $\log_{10} x = \ln x / \ln 10$. $1/x$ ne vaut que pour la base $e$. $\ln 10$ se place au dénominateur. $1/(10x)$ met la base au lieu de son logarithme.
 
 ### Que vaut la dérivée de $f(x) = |x|$ en $0$ ?
 - [ ] $0$

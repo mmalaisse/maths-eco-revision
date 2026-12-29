@@ -70,10 +70,10 @@
 
 ### Quand une fonction $f$ n'est-elle PAS injective ?
 - [ ] Quand un même $x$ a deux valeurs $y$.
-- [ ] Quand elle coupe deux fois une droite verticale.
+- [ ] Quand une valeur $y$ n'est jamais atteinte.
 - [x] Quand deux $x$ différents donnent le même $y$.
 - [ ] Quand elle est strictement décroissante.
-> Test de la droite horizontale. Les deux premières réponses décrivent quelque chose qui n'est même pas une fonction. Une fonction strictement décroissante est au contraire toujours injective.
+> Test de la droite horizontale. Un $x$ avec deux valeurs $y$, ce n'est même pas une fonction. Une valeur jamais atteinte concerne l'image : $e^x$ n'atteint jamais $-1$ et elle est injective. Une fonction strictement décroissante est au contraire toujours injective.
 
 ### Quelle est la réciproque de $f(x)=2x-6$ ?
 - [ ] $\dfrac{1}{2x-6}$

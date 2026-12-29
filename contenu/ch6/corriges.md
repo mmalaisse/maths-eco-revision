@@ -137,7 +137,7 @@ $$CM'(q) = \frac{C'(q) - \frac{C(q)}{q}}{q} = \frac{C'(q) - CM(q)}{q}$$
 
 **a)** On prend le logarithme et on développe :
 $$\ln y = 3\ln(x+1) + 2\ln(2x-1) - \tfrac12\ln(x^2+3)$$
-On dérive chaque terme avec $(\ln h)' = h'/h$ :
+On dérive chaque terme avec $(\ln h)' = h'/h$. Le deuxième donne $2 \cdot \frac{2}{2x-1}$, le troisième $\frac12 \cdot \frac{2x}{x^2+3}$ :
 $$\frac{y'}{y} = \frac{3}{x+1} + \frac{4}{2x-1} - \frac{x}{x^2+3}$$
 En 1 : $\dfrac32 + 4 - \dfrac14 = 5{,}25$. Par ailleurs $y(1) = \dfrac{8 \times 1}{2} = 4$. Donc $y'(1) = 4 \times 5{,}25$, soit **$y'(1) = 21$**.
 
@@ -155,7 +155,7 @@ $f(1) = 0$ et $f'(1) = 1$. La tangente est **$y = x - 1$**.
 **b)** $x^2 > 0$, donc $f'$ a le signe de $1 - \ln x$. Ce numérateur est positif si $\ln x < 1$, c'est-à-dire $x < e$, et négatif si $x > e$. $f$ monte puis descend : elle est la plus grande en **$x = e \approx 2{,}718$**, où elle vaut **$1/e \approx 0{,}368$**.
 
 **c)** Règle du quotient sur $f'$ :
-$$f''(x) = \frac{-\frac1x \cdot x^2 - (1 - \ln x)\cdot 2x}{x^4} = \frac{2\ln x - 3}{x^3}$$
+$$f''(x) = \frac{-\frac1x \cdot x^2 - (1 - \ln x)\cdot 2x}{x^4} = \frac{-3x + 2x\ln x}{x^4} = \frac{2\ln x - 3}{x^3}$$
 Avec $x > 0$, le signe est celui de $2\ln x - 3$. Il change quand $\ln x = 1{,}5$. La courbe est concave avant et convexe après **$x = e^{3/2} \approx 4{,}482$**.
 
 ### 6.14

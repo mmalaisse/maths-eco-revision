@@ -11,10 +11,10 @@ Double-clique sur `Lancer.bat`. Il faut [Node.js](https://nodejs.org). Le site s
 | Partie | Contenu |
 |---|---|
 | Fiches | 9 chapitres, chaque slide expliquée, 97 graphiques |
-| Exercices | 112, de facile à niveau examen, avec indice et vérification du résultat |
+| Exercices | 113, de facile à niveau examen, avec indice et vérification du résultat |
 | Corrigés | sur une page à part, fermés par défaut |
 | QCM | 160 questions, chaque réponse expliquée |
-| Flashcards | 238 cartes, revues à 1, 3, 7, 16 puis 35 jours |
+| Flashcards | 239 cartes, revues à 1, 3, 7, 16 puis 35 jours |
 | Outils | séance guidée, examen blanc, formulaire imprimable, labo de graphiques, erreurs du cours, recherche |
 
 La progression reste dans le navigateur. La page Réglages permet d'en garder une copie.

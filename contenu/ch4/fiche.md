@@ -202,14 +202,14 @@ $$a = \frac{y_2 - y_1}{x_2 - x_1} = \frac{y_1 - y_2}{x_1 - x_2}$$
 C'est la variation de $y$ divisée par la variation de $x$.
 :::
 
-La démonstration de tes notes : les deux points sont sur la droite, donc $y_1 = ax_1 + b$ et $y_2 = ax_2 + b$. En soustrayant, $b$ disparaît : $y_2 - y_1 = a(x_2 - x_1)$. On divise par $x_2 - x_1$, qui n'est pas nul.
+La démonstration de tes notes : les deux points sont sur la droite, donc $y_1 = ax_1 + b$ et $y_2 = ax_2 + b$. En soustrayant, $b$ disparaît : $y_2 - y_1 = a(x_2 - x_1)$. On divise par $x_2 - x_1$, qui n'est pas nul. Si $x_1 = x_2$, la droite est verticale : elle n'a pas de pente et son équation est $x = x_1$.
 
 :::erratum Ligne de soustraction dans les notes (page 10)
 **Écrit :** $y_2 - y_1 = ax_2 + b - ax_2 - b$.
 
 **Juste :** $y_2 - y_1 = ax_2 + b - ax_1 - b$.
 
-Avec deux fois $x_2$, le membre de droite vaudrait 0. Le résultat encadré en dessous, lui, est correct.
+Avec deux fois $x_2$, le membre de droite vaudrait 0. La formule de $a$ écrite juste en dessous est correcte.
 :::
 
 L'ordre des points n'a pas d'importance, à condition de garder le **même ordre** en haut et en bas. Avec $(2, 2)$ et $(4, 3)$ : $a = \dfrac{3-2}{4-2} = \dfrac12$ et aussi $a = \dfrac{2-3}{2-4} = \dfrac12$.
@@ -291,13 +291,13 @@ La droite $2x + y = 4$ coupe le plan en deux moitiés. Dans l'une $2x + y < 4$, 
 4. Avec $\leq$ ou $\geq$, la droite elle-même fait partie de la solution.
 :::
 
-Pour $2x + y \leq 4$ : en $(0,0)$ on a $0 \leq 4$, vrai. On garde le côté de l'origine, c'est-à-dire sous la droite.
+Pour $2x + y \leq 4$ : en $(0,0)$ on a $0 \leq 4$, vrai. On garde le côté de l'origine, c'est-à-dire sous la droite. Un seul test suffit : l'inégalité s'écrit $y \leq 4 - 2x$, donc tous les points plus bas que la droite conviennent et aucun point plus haut.
 
 ```graph
 {
   "x": [-1, 4], "y": [-1, 5], "xlabel": "x", "ylabel": "y",
   "courbes": [{"f": "4-2*x", "label": "2x + y = 4", "couleur": "bleu"}],
-  "zones": [{"entre": ["4-2*x", "-1"], "de": -0.5, "a": 2.5, "couleur": "bleu"}],
+  "zones": [{"entre": ["min(4-2*x, 5)", "-1"], "de": -1, "a": 2.5, "couleur": "bleu"}],
   "textes": [{"x": 0.5, "y": 1, "t": "2x + y ≤ 4"}, {"x": 2.6, "y": 3, "t": "2x + y ≥ 4"}],
   "legende": "La droite sépare le plan en deux demi-plans."
 }
@@ -381,7 +381,17 @@ Avec une taxe de 6 par unité, le vendeur ne garde que $P - 6$ quand l'acheteur 
 $f(x) = ax^2 + bx + c$ avec $a \neq 0$. Son graphique est une **parabole**. Si $a > 0$, les branches montent ; si $a < 0$, elles descendent.
 :::
 
-D'où vient tout le reste ? D'une réécriture appelée **complétion du carré** :
+D'où vient tout le reste ? D'une réécriture appelée **complétion du carré**.
+
+:::exemple Compléter le carré : 2x² − 12x + 10
+1. On met 2 en évidence dans les termes en $x$ : $2(x^2 - 6x) + 10$.
+2. On prend la moitié de $-6$, soit $-3$. Or $(x-3)^2 = x^2 - 6x + 9$, donc $x^2 - 6x = (x-3)^2 - 9$.
+3. On remplace : $2\big[(x-3)^2 - 9\big] + 10 = 2(x-3)^2 - 8$.
+
+Le minimum est donc $-8$, en $x = 3$. La fonction s'annule quand $(x-3)^2 = 4$, soit $x = 3 \pm 2$ : racines $1$ et $5$.
+:::
+
+Les mêmes étapes avec des lettres donnent :
 
 $$ax^2 + bx + c = a\left(x + \frac{b}{2a}\right)^2 - \frac{b^2 - 4ac}{4a}$$
 
@@ -395,7 +405,7 @@ Si $a > 0$ : $y_s$ est le minimum et $Im_f = [y_s, +\infty[$. Si $a < 0$ : $y_s$
 
 ### Le discriminant et les racines
 
-Une **racine** (ou zéro) de $f$ est un $x$ tel que $f(x) = 0$ : la courbe y touche l'axe horizontal. En posant la forme ci-dessus égale à 0, on arrive à $\left(x + \frac{b}{2a}\right)^2 = \dfrac{\Delta}{4a^2}$, où $\Delta = b^2 - 4ac$ est le **discriminant**. Un carré ne peut pas être négatif, donc le signe de $\Delta$ décide de tout.
+Une **racine** (ou zéro) de $f$ est un $x$ tel que $f(x) = 0$ : la courbe y touche l'axe horizontal. En posant la forme ci-dessus égale à 0, on arrive à $\left(x + \frac{b}{2a}\right)^2 = \dfrac{\Delta}{4a^2}$, où $\Delta = b^2 - 4ac$ est le **discriminant**. Si $\Delta > 0$, on prend les deux racines carrées : $x + \frac{b}{2a} = \pm\frac{\sqrt\Delta}{2a}$, d'où deux solutions. Si $\Delta = 0$, le carré est nul : une solution. Si $\Delta < 0$, un carré ne peut pas être négatif : aucune solution.
 
 :::formule Discriminant et racines
 $$\Delta = b^2 - 4ac$$
@@ -467,13 +477,15 @@ Un polynôme de degré $n$ a **au maximum** $n$ racines réelles et **au maximum
 
 Exemple de la slide : $x^{100} + 1$ n'a **aucune** racine réelle, car $x^{100} \geq 0$, donc $x^{100} + 1 \geq 1$. Il a un seul tournant, en $x = 0$. On est loin des maxima (100 et 99).
 
+Pourquoi pas plus de $n$ racines ? Chaque racine $r$ fournit un facteur $(x - r)$ (voir plus bas), et un produit de $n+1$ tels facteurs serait déjà de degré $n+1$.
+
 :::erratum « Degré n, n racines » (note de la page 17)
-**Écrit :** « polynôme de degré n → n racines », et sous les facteurs « ont les n racines ».
+**Écrit :** « polynôme de degré 2 → 2 racines », puis « polynôme de degré n → n racines ».
 
 **Juste :** au maximum $n$ racines réelles, comme le dit le texte de la slide. Contre-exemples : $x^2 + 1$ (degré 2, aucune racine réelle) et $(x-1)^2$ (degré 2, une seule valeur, $x = 1$).
 :::
 
-Le **théorème fondamental de l'algèbre**, dans sa version réelle, dit qu'un polynôme à coefficients réels peut s'écrire comme un produit de polynômes de degré 1 ou 2 à coefficients réels. Les facteurs de degré 2 restants sont ceux dont le discriminant est négatif. Par exemple $x^3 - 1 = (x-1)(x^2+x+1)$, et le second facteur a $\Delta = -3$.
+Le **théorème fondamental de l'algèbre**, dans sa version réelle, dit qu'un polynôme à coefficients réels peut s'écrire comme un produit de polynômes de degré 1 ou 2 à coefficients réels. Les facteurs de degré 2 restants sont ceux dont le discriminant est négatif. Par exemple $x^3 - 1 = (x-1)(x^2+x+1)$, et le second facteur a $\Delta = -3$. Le produit de facteurs du premier degré écrit au bas de tes notes n'est donc pas toujours possible. L'intérêt de factoriser : un produit est nul quand l'un de ses facteurs est nul, donc les racines de $P$ sont celles de ses facteurs.
 
 ### La division euclidienne des polynômes
 
@@ -501,6 +513,12 @@ C'est la division de l'école : $17 = 3 \cdot 5 + 2$, avec un reste plus petit q
 **Tour 3.** $3x / x = 3$. On a $3(x-2) = 3x - 6$. On soustrait : reste $0$.
 
 **Résultat :** $-x^3 + 4x^2 - x - 6 = (x-2)(-x^2 + 2x + 3)$.
+:::
+
+:::erratum Quand s'arrête la division ? (note de la page 18)
+**Écrit :** « Recommence l'opération jusqu'à trouver 0 ».
+
+**Juste :** on s'arrête quand le reste est de degré plus petit que le diviseur. Il vaut 0 seulement si la division tombe juste : par $x - 1$, le même polynôme laisse un reste de $-4$.
 :::
 
 Tes notes s'arrêtent avant la fin. Il reste à factoriser $-x^2 + 2x + 3$ : $\Delta = 4 + 12 = 16$, racines $x = \dfrac{-2 \pm 4}{-2}$, soit $-1$ et $3$. Donc
@@ -537,7 +555,7 @@ Pour $P(x) = -x^3 + 4x^2 - x - 6$ :
 :::
 
 :::piege Le signe de a
-Diviser par $x + 3$, c'est diviser par $x - (-3)$. Le reste vaut $P(-3)$, pas $P(3)$.
+Diviser par $x + 3$, c'est diviser par $x - (-3)$. Le reste vaut $P(-3)$, pas $P(3)$. Exemple : pour $x^3 - 2x + 5$, le reste est $-27 + 6 + 5 = -16$.
 :::
 
 ### Où chercher les racines ?
@@ -550,6 +568,8 @@ La slide 21 dit que les solutions de $P(x) = 0$ sont des facteurs de $a_0$. C'es
 **Juste :** si $P$ a des coefficients **entiers**, toute racine **entière** de $P$ divise $a_0$. Les autres racines n'ont aucune raison de le faire : $2x - 1$ a pour racine $1/2$, et $x^2 - 2$ a pour racines $\pm\sqrt2$.
 :::
 
+Pourquoi ? Si $r$ est racine d'un polynôme de degré 3, on isole $a_0$ : $a_0 = -r\,(a_3r^2 + a_2r + a_1)$. Si tout est entier, $a_0$ est un multiple de $r$.
+
 :::methode Factoriser un polynôme de degré 3
 1. Liste les diviseurs positifs et négatifs de $a_0$.
 2. Calcule $P$ en ces valeurs jusqu'à trouver $P(a) = 0$.
@@ -558,14 +578,14 @@ La slide 21 dit que les solutions de $P(x) = 0$ sont des facteurs de $a_0$. C'es
 :::
 
 :::exemple x³ − 6x² + 11x − 6
-Diviseurs de $-6$ : $\pm1, \pm2, \pm3, \pm6$. On a $P(1) = 1 - 6 + 11 - 6 = 0$. La division par $x - 1$ donne $x^2 - 5x + 6$, qui vaut $(x-2)(x-3)$. Donc $P(x) = (x-1)(x-2)(x-3)$. Le produit des racines, $1 \cdot 2 \cdot 3 = 6$, fait bien apparaître $a_0$.
+Diviseurs de $-6$ : $\pm1, \pm2, \pm3, \pm6$. On a $P(1) = 1 - 6 + 11 - 6 = 0$. La division par $x - 1$ donne $x^2 - 5x + 6$, qui vaut $(x-2)(x-3)$. Donc $P(x) = (x-1)(x-2)(x-3)$. Les trois racines divisent bien $-6$. Leur produit vaut $6$, l'opposé de $a_0$ : le signe compte (voir ci-dessous).
 :::
 
 D'où vient ce lien ? On écrit $P$ sous forme de facteurs :
 
 $$P(x) = a_n(x^2 + p_1x + q_1)(x^2 + p_2x + q_2)\cdots(x - p_k)(x - p_{k+1})\cdots$$
 
-Pour $x^2 + p_1x + q_1 = (x - x_1)(x - x_2)$, on trouve en développant que $q_1 = x_1x_2$ : le terme indépendant est le **produit des racines** (et $p_1$ est l'opposé de leur somme). Pour un facteur $(x - p_k)$, la racine est $p_k$. Le terme $a_0$ de $P$ est le produit de tous les termes indépendants.
+Sur la slide, le chiffre du haut dans $x_1^1$, $x_2^1$, $x_1^2$ n'est pas une puissance : c'est le numéro du facteur. Pour $x^2 + p_1x + q_1 = (x - x_1)(x - x_2)$, on trouve en développant que $q_1 = x_1x_2$ : le terme indépendant est le **produit des racines** (et $p_1$ est l'opposé de leur somme). Pour un facteur $(x - p_k)$, la racine est $p_k$ et le terme indépendant $-p_k$. En posant $x = 0$, on voit que $a_0$ vaut $a_n$ fois le produit de tous les termes indépendants.
 
 :::erratum La formule de a₀ (slide 21)
 **Écrit :** $a_0 = q_1 q_2 \cdots p_k p_{k+1} \cdots$ (et le $a_n$ barré à la main).
@@ -580,9 +600,9 @@ Pour $x^2 + p_1x + q_1 = (x - x_1)(x - x_2)$, on trouve en développant que $q_1
 $f(x) = Ax^r$ pour $x > 0$, où $A$ et $r$ sont des constantes. L'exposant $r$ peut être n'importe quel réel : pas forcément un nombre naturel.
 :::
 
-On impose $x > 0$ pour que $x^r$ ait un sens quel que soit $r$. Rappels utiles : $x^{1/2} = \sqrt{x}$, $x^{-1} = 1/x$, et $x^r = \dfrac{1}{x^{-r}}$.
+On impose $x > 0$ pour que $x^r$ ait un sens quel que soit $r$ : $(-4)^{1/2}$ et $0^{-1}$ n'existent pas. Rappels utiles : $x^{1/2} = \sqrt{x}$, $x^{-1} = 1/x$, et $x^r = \dfrac{1}{x^{-r}}$.
 
-Comme $1^r = 1$, toutes les courbes $y = x^r$ passent par le point $(1, 1)$. La forme dépend de $r$ :
+Comme $1^r = 1$, toutes les courbes $y = x^r$ passent par le point $(1, 1)$. Avec une constante $A$, c'est $(1, A)$. La forme dépend de $r$ :
 
 | Exposant | Allure de $y = x^r$ | Exemple en $x = 4$ |
 |---|---|---|
@@ -651,7 +671,7 @@ Avec $a > 1$, l'exponentielle finit toujours par dépasser la puissance, même t
 
 ### Croissance en pourcentage
 
-Augmenter de $p\,\%$, c'est multiplier par $1 + \dfrac{p}{100}$. Une hausse de 5 % multiplie par $1{,}05$. Répétée $t$ fois, elle multiplie par $1{,}05^t$.
+Augmenter de $p\,\%$, c'est multiplier par $1 + \dfrac{p}{100}$, car $f + \dfrac{p}{100}f = \left(1 + \dfrac{p}{100}\right)f$. Une hausse de 5 % multiplie par $1{,}05$. Répétée $t$ fois, elle multiplie par $1{,}05^t$.
 
 :::formule Croissance à taux constant
 Une quantité de valeur initiale $A$ qui varie de $p\,\%$ par période vaut, après $t$ périodes,
@@ -767,11 +787,11 @@ De même $\dfrac{\ln x}{\ln y}$ n'est pas $\ln x - \ln y$, et $(\ln x)^2$ n'est 
 
 ### Le graphique de ln
 
-La fonction $g(x) = \ln x$ se construit à partir de $e^u$ : on part d'une hauteur $x$ sur l'axe vertical, on va jusqu'à la courbe, on descend : on lit $u = \ln x$. Les fonctions $e^x$ et $\ln x$ sont **réciproques** : chacune défait l'autre. Leurs graphiques sont symétriques par rapport à la droite $y = x$.
+La fonction $g(x) = \ln x$ se construit à partir de $e^u$ : on part d'une hauteur $x$ sur l'axe vertical, on va jusqu'à la courbe, on descend : on lit $u = \ln x$. Les fonctions $e^x$ et $\ln x$ sont **réciproques** : chacune défait l'autre. Dire $b = e^a$, c'est dire $a = \ln b$ : si $(a, b)$ est sur une courbe, $(b, a)$ est sur l'autre. Échanger les coordonnées, c'est refléter le point par rapport à la droite $y = x$. Leurs graphiques sont donc symétriques par rapport à cette droite.
 
 ```graph
 {
-  "x": [-3, 4], "y": [-3, 4], "xlabel": "x", "ylabel": "y",
+  "x": [-3, 4], "y": [-3, 4], "xlabel": "x", "ylabel": "y", "orthonorme": true,
   "courbes": [
     {"f": "exp(x)", "label": "y = eˣ", "couleur": "bleu"},
     {"f": "ln(x)", "label": "y = ln x", "couleur": "rose", "de": 0.05, "a": 4},

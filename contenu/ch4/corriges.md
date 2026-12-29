@@ -111,7 +111,7 @@
 
 **b)** Conditions d'existence : $x - 1 > 0$ et $x + 1 > 0$, donc $x > 1$. La règle du produit donne $\ln\big((x-1)(x+1)\big) = \ln 8$. Le $\ln$ est strictement croissant, donc $x^2 - 1 = 8$, soit $x^2 = 9$ et $x = \pm 3$. La valeur $-3$ ne respecte pas $x > 1$. **$x = 3$.**
 
-**c)** On prend le $\ln$ : $(x+1)\ln 2 = x \ln 3$, donc $\ln 2 = x(\ln 3 - \ln 2)$. **$x = \dfrac{\ln 2}{\ln 3 - \ln 2} \approx 1{,}71$.**
+**c)** On prend le $\ln$ : $(x+1)\ln 2 = x \ln 3$. On développe, $x\ln 2 + \ln 2 = x\ln 3$, donc $\ln 2 = x(\ln 3 - \ln 2)$. **$x = \dfrac{\ln 2}{\ln 3 - \ln 2} \approx 1{,}71$.**
 
 ### 4.12
 @reponses: b) quantité = 40 ; b) profit = 600 ; b) prix = 30 ; c) premier seuil = 5.36 ; c) second seuil = 74.64 ; d) profit minimal sur l'intervalle = -1200
@@ -131,7 +131,7 @@
 
 **b)** $t_A = \dfrac{\ln 2}{\ln 1{,}04} \approx$ **17,67 ans** et $t_B = \dfrac{\ln 2}{\ln 1{,}09} \approx$ **8,04 ans**.
 
-**c)** $8000 \cdot 1{,}04^t = 5000 \cdot 1{,}09^t$ donne $\left(\dfrac{1{,}09}{1{,}04}\right)^t = 1{,}6$. On prend le $\ln$ : $t = \dfrac{\ln 1{,}6}{\ln 1{,}09 - \ln 1{,}04}$. **$t \approx 10{,}01$ ans.**
+**c)** $8000 \cdot 1{,}04^t = 5000 \cdot 1{,}09^t$ donne, en divisant par $5000 \cdot 1{,}04^t$, $\left(\dfrac{1{,}09}{1{,}04}\right)^t = \dfrac{8000}{5000} = 1{,}6$. On prend le $\ln$ : $t = \dfrac{\ln 1{,}6}{\ln 1{,}09 - \ln 1{,}04}$. **$t \approx 10{,}01$ ans.**
 
 **d)** $t = 10{,}01$ est juste au-dessus de 10. En année 10 : $A(10) \approx 11\,841{,}95$ et $B(10) \approx 11\,836{,}82$ euros, B est encore derrière. En année 11 : $A(11) \approx 12\,315{,}63$ et $B(11) \approx 12\,902{,}13$. **B dépasse A après 11 années complètes.** Arrondir 10,01 à 10 serait une erreur.
 
@@ -154,3 +154,12 @@
 | $P(x)$ | − | + | − | + |
 
 **$D_f = \, ]-2, 1[ \, \cup \, ]3, +\infty[$.** Les racines sont exclues car $\ln 0$ n'existe pas.
+
+### 4.15
+@reponses: a) constante A = 12 ; a) exposant r = 0.5 ; b) nombre de travailleurs = 49 ; c) durée en années = 13.72
+
+**a)** En $L = 1$, $1^r = 1$, donc $A = 12$. En $L = 16$ : $12 \cdot 16^r = 48$, donc $16^r = 4$. On prend le $\ln$ : $r = \dfrac{\ln 4}{\ln 16} = \dfrac{\ln 4}{2\ln 4}$, car $16 = 4^2$. **$A = 12$ et $r = 1/2$, soit $Y = 12\sqrt L$.**
+
+**b)** $12\sqrt L = 84$ donne $\sqrt L = 7$, puis on élève au carré. **$L = 49$ travailleurs.**
+
+**c)** La constante devient $12 \cdot 1{,}03^t$ et $\sqrt{16} = 4$ : **$Y(t) = 48 \cdot 1{,}03^t$**. C'est une exponentielle en $t$, alors que $Y$ est une fonction puissance de $L$. Une hausse de 50 % multiplie par $1{,}5$ : $1{,}03^t = 1{,}5$, donc $t = \dfrac{\ln 1{,}5}{\ln 1{,}03}$. **$t \approx 13{,}72$ ans.**

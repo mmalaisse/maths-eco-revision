@@ -10,7 +10,7 @@
 - [ ] $6$
 - [x] $8$
 - [ ] $3$
-> $0{,}25 \times 2 + 0{,}75 \times 10 = 8$. La réponse $4$ échange les poids : $\lambda$ est le poids de $a$. La réponse $6$ prend le milieu. La réponse $3$ n'applique le poids qu'à une partie du calcul.
+> $0{,}25 \times 2 + 0{,}75 \times 10 = 8$. La réponse $4$ échange les poids : $\lambda$ est le poids de $a$. La réponse $6$ prend le milieu. La réponse $3$ donne le poids $0{,}25$ aux deux points.
 
 ### La fonction $f(x) = 3x - 7$ est…
 - [ ] convexe seulement
@@ -61,12 +61,12 @@
 - [ ] $f(5) \le 12$
 > Une concave est sous sa tangente : $f(5) \le 10 + 2 \times 2 = 14$. L'inégalité $\ge$ correspond au cas convexe. L'égalité suppose que $f$ est affine entre $3$ et $5$. La valeur $12$ oublie de multiplier la pente par l'écart $2$.
 
-### Sur quel ensemble $f(x) = x^3 - 3x^2$ est-elle convexe ?
+### Quel est le plus grand intervalle où $f(x) = x^3 - 3x^2$ est convexe ?
 - [ ] $]-\infty, 1]$
 - [x] $[1, +\infty[$
 - [ ] $[2, +\infty[$
 - [ ] $[0, 2]$
-> $f''(x) = 6x - 6 \ge 0$ si $x \ge 1$. $]-\infty, 1]$ est la zone concave. $2$ est la racine non nulle de $f'$ et $[0, 2]$ est la zone de décroissance : on a confondu $f'$ et $f''$.
+> $f''(x) = 6x - 6 \ge 0$ si $x \ge 1$. $]-\infty, 1]$ est la zone concave. $f$ est convexe sur $[2, +\infty[$, mais ce n'est pas le plus grand intervalle. $2$ est la racine non nulle de $f'$ et $[0, 2]$ est la zone de décroissance : on a confondu $f'$ et $f''$.
 
 ### $f(x) = x^4$ en $x = 0$ :
 - [ ] a un point d'inflexion car $f''(0) = 0$

@@ -13,15 +13,15 @@
 > $5^0 = 1$ et $5^{-1} = 1/5 = 0{,}2$. $-5$ confond exposant négatif et signe négatif, $0{,}2$ suppose $5^0 = 0$, et $1$ oublie le second terme.
 
 ### Simplifie $\dfrac{(a^3)^4}{a^2}$ (avec $a \neq 0$).
-- [ ] $a^5$
 - [x] $a^{10}$
+- [ ] $a^5$
 - [ ] $a^6$
 - [ ] $a^{14}$
 > $(a^3)^4 = a^{12}$, puis $a^{12-2} = a^{10}$. $a^5$ additionne 3 et 4, $a^6$ divise 12 par 2, $a^{14}$ additionne au lieu de soustraire.
 
 ### Un capital de 100 euros croît de 10 % par an. Que vaut-il après 3 ans ?
-- [ ] 130 euros
 - [x] 133,10 euros
+- [ ] 130 euros
 - [ ] 121 euros
 - [ ] 300 euros
 > $100 \times 1{,}1^3 = 133{,}10$. 130 correspond aux intérêts simples, 121 à deux ans seulement, 300 multiplie le capital par le nombre d'années.
@@ -55,8 +55,8 @@
 > $\sqrt[3]{64} = 4$, $4^2 = 16$, et le signe moins de l'exposant donne l'inverse. $16$ l'ignore, $-16$ en fait un signe, $1/512$ calcule $64^{-3/2}$.
 
 ### Que vaut $\sqrt{(-5)^2}$ ?
-- [ ] $-5$
 - [x] $5$
+- [ ] $-5$
 - [ ] $\pm 5$
 - [ ] Ce nombre n'existe pas
 > $(-5)^2 = 25$ et $\sqrt{25} = 5$. En général $\sqrt{x^2} = \lvert x\rvert$. La racine carrée désigne une seule valeur, positive ou nulle.
@@ -90,11 +90,11 @@
 > C'est la distance à $-2$ : $-7 < x < 3$. $]-3,7[$ prend 2 comme centre, $]-\infty,3[$ oublie la borne de gauche, la troisième résout $> 5$.
 
 ### Que vaut $\sum_{i=1}^{4} (i + 2)$ ?
-- [ ] $12$
 - [x] $18$
-- [ ] $16$
+- [ ] $12$
+- [ ] $10$
 - [ ] $6$
-> $3+4+5+6 = 18$. $12$ n'ajoute le 2 qu'une fois ($10+2$), $16$ se trompe d'un terme, $6$ ne prend que le dernier terme.
+> $3+4+5+6 = 18$. $12$ n'ajoute le 2 qu'une fois ($10+2$), $10$ oublie complètement le 2, $6$ ne prend que le dernier terme.
 
 ### Des données ont une moyenne de 4 et la moyenne de leurs carrés vaut 25. Quelle est leur variance ?
 - [ ] $21$

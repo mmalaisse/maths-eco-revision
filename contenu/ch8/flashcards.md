@@ -55,6 +55,9 @@ R: Tous les $p \in [-1, 1]$.
 Q: Concave et dérivable : lien avec les tangentes ?
 R: $f(x) \le f(a) + f'(a)(x-a)$ : le graphe est sous ses tangentes (équivalence).
 
+Q: $f$ concave et dérivable avec $f'(a) = 0$ : que dire de $f(a)$ ?
+R: C'est la plus grande valeur de $f$ (convexe : la plus petite).
+
 Q: Test de la dérivée seconde ?
 R: $f'' \ge 0$ à l'intérieur de $I$ : convexe. $f'' \le 0$ : concave.
 

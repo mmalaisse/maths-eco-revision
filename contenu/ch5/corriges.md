@@ -69,7 +69,7 @@ $g(-x)=(-x)^3-5(-x)=-x^3+5x=-(x^3-5x)=-g(x)$. **$g$ est impaire.**
 
 $h(-x)=x^2-x$. Ce n'est ni $h(x)$ ni $-h(x)$. Il suffit d'un contre-exemple : $h(1)=2$ et $h(-1)=0$. **$h$ n'est ni paire ni impaire.**
 
-**b)** On complète le carré : $q(x)=(x-4)^2-13$. L'axe est **$a=4$**. Vérification : $q(4+x)=x^2-13$ et $q(4-x)=(-x)^2-13=x^2-13$. On a bien $q(4+x)=q(4-x)$ pour tout $x$.
+**b)** On complète le carré : $q(x)=(x-4)^2-16+3=(x-4)^2-13$. L'axe est **$a=4$**. Vérification : $q(4+x)=x^2-13$ et $q(4-x)=(-x)^2-13=x^2-13$. On a bien $q(4+x)=q(4-x)$ pour tout $x$.
 
 ### 5.8
 @reponses: c) image réciproque de 5 = 16/3

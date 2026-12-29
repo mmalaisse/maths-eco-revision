@@ -28,7 +28,7 @@ Cette fonction n'a pas de minimum : $f(x)$ descend aussi bas qu'on veut quand $x
 :::
 
 :::erratum Définition du maximum strict (slide 2)
-La slide dit qu'on remplace les inégalités faibles par des inégalités strictes « pour tout $x \in D_f$ ». Prise à la lettre, la condition $f(x) < f(c)$ pour tout $x \in D_f$ est impossible : en $x = c$ elle donnerait $f(c) < f(c)$. La définition juste est $f(x) < f(c)$ pour tout $x \in D_f$ **avec $x \ne c$** (et de même pour le minimum strict).
+La slide dit de remplacer, dans les définitions, les inégalités faibles par des strictes, sans rien changer d'autre. Prise à la lettre, la condition $f(x) < f(c)$ pour tout $x \in D_f$ est impossible : en $x = c$ elle donnerait $f(c) < f(c)$. La définition juste est $f(x) < f(c)$ pour tout $x \in D_f$ **avec $x \ne c$** (et de même pour le minimum strict).
 :::
 
 La slide 3 montre une idée utile : retourner la courbe par rapport à l'axe des $x$ (passer de $f$ à $-f$) change les sommets en creux. Donc $f$ a un maximum en $c$ exactement quand $-f$ a un minimum en $c$. La valeur change de signe. Avec l'exemple : $-f(x) = x^2 - 6x + 5$ a un minimum en $3$, de valeur $-4$. Il suffit donc de savoir maximiser pour savoir aussi minimiser.
@@ -65,7 +65,7 @@ Elle est nécessaire, mais pas suffisante.
 
 « Premier ordre » veut dire qu'on n'utilise que la dérivée première.
 
-**Pourquoi c'est vrai.** Suppose que $f'(c) > 0$. La courbe monte en $c$. Comme $c$ est intérieur, tu peux aller un peu à droite et un peu à gauche. Un peu à droite, $f(x) > f(c)$ : donc $f(c)$ n'est pas un maximum. Un peu à gauche, $f(x) < f(c)$ : donc $f(c)$ n'est pas un minimum. Le cas $f'(c) < 0$ est pareil, dans l'autre sens. Pour un extremum intérieur, il ne reste que $f'(c) = 0$.
+**Pourquoi c'est vrai.** Suppose que $f'(c) > 0$. La dérivée est la limite de $\frac{f(x)-f(c)}{x-c}$ : tout près de $c$, ce quotient est donc positif aussi, et $f(x)-f(c)$ a le même signe que $x-c$. Comme $c$ est intérieur, tu peux aller un peu à droite et un peu à gauche. Un peu à droite, $f(x) > f(c)$ : donc $f(c)$ n'est pas un maximum. Un peu à gauche, $f(x) < f(c)$ : donc $f(c)$ n'est pas un minimum. Le cas $f'(c) < 0$ est pareil, dans l'autre sens. Pour un extremum intérieur, il ne reste que $f'(c) = 0$.
 
 :::piege La condition ne suffit pas
 $f(x) = x^3$ a pour dérivée $f'(x) = 3x^2$, donc $f'(0) = 0$. Pourtant $0$ n'est ni un maximum ni un minimum : $f(-1) = -1 < f(0) = 0 < f(1) = 1$. La courbe s'aplatit un instant puis continue à monter. C'est un **point d'inflexion** (la courbure change de sens) à tangente horizontale.
@@ -99,8 +99,8 @@ Résoudre $f'(x) = 0$ te donne des **candidats**, pas des réponses. C'est une l
 {
   "x": [0, 5], "y": [0, 6], "xlabel": "x", "ylabel": "y",
   "courbes": [
-    {"f": "3-(x-1)^2", "couleur": "bleu", "de": 1, "a": 2},
-    {"f": "2+2.5*sqrt(max(x-2,0))", "couleur": "violet", "de": 2, "a": 4}
+    {"f": "3.5-0.5*(x-1)-(x-1)^2", "couleur": "bleu", "de": 1, "a": 2},
+    {"f": "2+2.5*sqrt(max(x-2,0))", "couleur": "bleu", "de": 2, "a": 4}
   ],
   "points": [{"x": 2, "y": 2, "label": "d"}],
   "graduations": false,
@@ -122,10 +122,6 @@ Résoudre $f'(x) = 0$ te donne des **candidats**, pas des réponses. C'est une l
   "legende": "Trois points stationnaires, mais le minimum est en a et le maximum en b."
 }
 ```
-
-:::erratum Numéros des figures (slide 5)
-Le titre annonce les figures 9.1.2 à 9.1.4 de SH, mais les légendes affichées sous les dessins indiquent 8.1.2, 8.1.3 et 8.1.4. Il s'agit bien des figures du chapitre sur l'optimisation, numéroté 9 dans ce cours.
-:::
 
 ### Les trois limites de la condition (slide 6)
 
@@ -187,7 +183,7 @@ Soit $c$ un point stationnaire **intérieur** à l'intervalle $I$.
 - Si $f$ est convexe sur $I$ ($f'' \ge 0$), $f$ a un **minimum** sur $I$ en $c$.
 :::
 
-**Pourquoi.** Une fonction concave reste sous toutes ses tangentes. En $c$, la tangente est horizontale, à la hauteur $f(c)$. Toute la courbe est donc en dessous de $f(c)$. Pour une fonction convexe, la courbe est au-dessus.
+**Pourquoi.** Une fonction concave reste sous toutes ses tangentes. En $c$, la tangente est horizontale, à la hauteur $f(c)$. Toute la courbe est donc en dessous : $f(x) \le f(c)$ pour tout $x$ de $I$, la définition du maximum. Pour une fonction convexe, la courbe est au-dessus.
 
 :::erratum « en x se produit un minimum » (slide 7)
 Dans le point 2 du théorème sur la convexité, la slide écrit « alors en $x$ se produit un minimum ». Il faut lire « alors en $c$ se produit un minimum » : $c$ est le point stationnaire dont on parle.
@@ -203,6 +199,8 @@ $f''(c) < 0$ au seul point $c$ ne donne qu'un maximum **local** (voir 9.6). Pour
 
 ### Unicité quand la concavité est stricte
 
+« Strictement concave » veut dire que la courbe est bombée partout, sans morceau de droite. En pratique, il suffit que $f''(x) < 0$ sur tout l'intervalle (et $f''(x) > 0$ pour strictement convexe).
+
 :::formule Unicité de l'extremum
 - Si $f$ est **strictement concave** sur $I$, elle atteint son maximum en **un point au plus**.
 - Si $f$ est **strictement convexe** sur $I$, elle atteint son minimum en **un point au plus**.
@@ -211,10 +209,6 @@ $f''(c) < 0$ au seul point $c$ ne donne qu'un maximum **local** (voir 9.6). Pour
 **Pourquoi.** Imagine deux points différents $c_1$ et $c_2$ qui donnent tous les deux la valeur maximale $M$. Une fonction strictement concave est strictement au-dessus de la corde qui relie deux points de sa courbe. Ici la corde est horizontale, à hauteur $M$. Au milieu, $f$ dépasserait $M$ : impossible.
 
 Sans le mot « strictement », ce n'est plus vrai : la fonction constante $f(x) = 5$ est concave et atteint son maximum partout. Attention aussi : « au plus un » ne veut pas dire « au moins un ». $e^x$ est strictement convexe sur $\mathbb{R}$ et n'a aucun minimum.
-
-:::erratum « strictement convaxe » (slide 8)
-La slide écrit « convaxe ». Il faut lire **convexe**.
-:::
 
 :::intuition Pourquoi on aime la concavité en économie
 Un profit concave a une seule colline. Dès que tu trouves un endroit plat à l'intérieur, tu es au sommet. Pas besoin de comparer avec autre chose.
@@ -291,6 +285,8 @@ Un extremum de $f$ sur un intervalle $I$ ne peut se trouver que :
 3. aux extrémités de $I$ qui appartiennent à $I$.
 :::
 
+**Pourquoi il n'y en a pas d'autres.** Un point hors de ces trois familles est intérieur, avec une dérivée qui existe et n'est pas nulle. La condition du premier ordre dit que ce n'est pas un extremum. Sur $[a, b]$, le maximum existe et il est dans la liste : c'est donc la plus grande valeur de la liste.
+
 :::methode Extrema d'une fonction continue sur $[a, b]$
 1. Vérifie que $f$ est continue sur $[a, b]$ : les extrema existent.
 2. Calcule $f'(x)$ et résous $f'(x) = 0$. Garde seulement les solutions dans $]a, b[$.
@@ -348,6 +344,8 @@ Tu fais $100$ km en une heure. Ta vitesse moyenne est de $100$ km/h. À au moins
 
 :::exemple Trouver $x^*$
 $f(x) = x^2$ sur $[1, 4]$. La pente de la corde vaut $\frac{16 - 1}{4 - 1} = 5$. On résout $f'(x^*) = 2x^* = 5$ : $x^* = 2{,}5$, qui est bien dans $]1, 4[$.
+
+Il peut y avoir plusieurs $x^*$. Pour $x^3$ sur $[-2, 2]$, la corde a pour pente $\frac{8-(-8)}{4} = 4$, et $3x^2 = 4$ donne $x^* = \pm\frac{2}{\sqrt3} \approx \pm 1{,}155$ : les deux conviennent.
 :::
 
 ```graph
@@ -396,6 +394,18 @@ $R'(Q)$ est à peu près ce que rapporte une unité de plus. $C'(Q)$ est à peu 
 L'égalité peut aussi désigner un **minimum** du profit. Vérifie toujours le signe de $\pi'$ ou de $\pi''$, et compare avec les bords.
 :::
 
+:::exemple Deux solutions de $R' = C'$, une seule bonne
+$R(Q) = 13Q$, $C(Q) = \frac{Q^3}{3} - 4Q^2 + 20Q + 5$, $Q \in [0, 10]$.
+
+$R' = C'$ s'écrit $13 = Q^2 - 8Q + 20$, soit $(Q-1)(Q-7) = 0$. On compare les candidats avec $\pi(Q) = -\frac{Q^3}{3} + 4Q^2 - 7Q - 5$ :
+
+| $Q$ | $0$ | $1$ | $7$ | $10$ |
+|---|---|---|---|---|
+| $\pi(Q)$ | $-5$ | $-8{,}33$ | $27{,}67$ | $-8{,}33$ |
+
+Le maximum est en $Q^* = 7$. En $Q = 1$, c'est un creux : $\pi''(Q) = -2Q + 8$ et $\pi''(1) = 6 > 0$.
+:::
+
 ### Concurrence parfaite
 
 En concurrence parfaite, la firme est trop petite pour influencer le prix. Elle vend tout au prix $P$ du marché : $R(Q) = PQ$ et $R'(Q) = P$. La condition devient **prix = coût marginal** : $P = C'(Q^*)$.
@@ -424,6 +434,8 @@ Dans les deux cas, $R' \ne C'$ à l'optimum.
 ### Monopole avec demande linéaire
 
 Un monopole est seul sur le marché. S'il produit plus, il doit baisser son prix. La demande inverse est $P = a - bQ$, avec $a > 0$ (prix maximal) et $b > 0$ (baisse du prix par unité). Alors $R(Q) = (a - bQ)Q = aQ - bQ^2$ et $R'(Q) = a - 2bQ$. La recette marginale baisse **deux fois plus vite** que le prix.
+
+Avec un coût $C(Q) = kQ + F$, on a $C' = k$. La condition $R' = C'$ s'écrit $a - 2bQ = k$, d'où $Q^* = \frac{a-k}{2b}$. On remplace dans la demande : $P^* = a - \frac{a-k}{2} = \frac{a+k}{2}$. Comme $\pi'' = -2b < 0$, c'est bien le maximum.
 
 :::formule Monopole à coût marginal constant
 Si $P = a - bQ$ et $C(Q) = kQ + F$ (avec $k < a$, $F$ coût fixe), et sans contrainte de capacité active :
@@ -553,6 +565,8 @@ Pour $c$ intérieur et $f$ deux fois dérivable :
 - maximum local en $c$ implique $f''(c) \le 0$ ;
 - minimum local en $c$ implique $f''(c) \ge 0$.
 :::
+
+**Pourquoi.** Au maximum local intérieur, $f'(c) = 0$. Si $f''(c) > 0$, le test donnerait un minimum local strict : contradiction. Il reste $f''(c) \le 0$. Le mot « intérieur » compte : $x^2$ sur $[0, 1]$ a son maximum en $1$, où $f'' = 2 > 0$.
 
 Fais attention au sens des flèches. $f''(c) < 0$ (avec $f'(c)=0$) **suffit** pour un maximum local. $f''(c) \le 0$ est seulement **nécessaire**.
 
