@@ -1,0 +1,6 @@
+{
+  "name": "maths-eco",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node outils/serveur.mjs", "test": "node outils/verifier.mjs && node outils/verif/tout.mjs" }
+}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maths pour l’économie</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23233a94'/><path d='M5 25C13 25 13 7 27 7' fill='none' stroke='%23ffe45c' stroke-width='4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script>try{const t=JSON.parse(localStorage.getItem('maths-eco')||'{}').reglages?.theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <button id="menu" class="icone" aria-expanded="false" aria-controls="nav">Menu</button>
+  <a class="marque" href="#/">Maths pour l’économie</a>
+  <form id="recherche" role="search"><input type="search" name="q" placeholder="Chercher dans le cours" aria-label="Chercher dans le cours" autocomplete="off"></form>
+  <div class="minuteur" id="minuteur"></div>
+</header>
+<div class="cadre">
+  <nav id="nav" aria-label="Navigation principale"></nav>
+  <main id="contenu" tabindex="-1"><p class="attente">Chargement du cours…</p></main>
+</div>
+<dialog id="visionneuse" aria-label="Slide du cours"></dialog>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
